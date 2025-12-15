@@ -16,8 +16,8 @@ Original design: [Figma](https://www.figma.com/design/O9dcvoSmgN2nhEK3HRH84h/Enk
 
 1. **Clone the repository**
    ```bash
-   git clone <your-repo-url>
-   cd "Enkh finance"
+   git clone git@github.com:dreamon2025mn-dotcom/enkh-finance-frontend.git
+   cd enkh-finance-frontend
    ```
 
 2. **Install dependencies**
@@ -48,6 +48,8 @@ Original design: [Figma](https://www.figma.com/design/O9dcvoSmgN2nhEK3HRH84h/Enk
 ## Environment Variables
 
 - `VITE_STRAPI_URL` - Strapi backend API URL (required)
+  - Local: `http://localhost:1338`
+  - Production: `https://enkh-finance-backend-production.up.railway.app`
 
 ## Project Structure
 
@@ -67,9 +69,12 @@ src/
 
 This project is configured for Vercel deployment. See `VERCEL_DEPLOY.md` and `vercel.json` for configuration details.
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=<your-repo-url>)
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/dreamon2025mn-dotcom/enkh-finance-frontend)
 
-**Important**: Set `VITE_STRAPI_URL` environment variable in Vercel project settings.
+**Important**: Set environment variable in Vercel project settings:
+```
+VITE_STRAPI_URL=https://enkh-finance-backend-production.up.railway.app
+```
 
 ## Backend Setup
 
