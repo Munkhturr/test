@@ -43,6 +43,14 @@ export interface AboutData {
     };
     disclaimer: LocalizedString;
   };
+  reports: {
+    title: LocalizedString;
+    subtitle: LocalizedString;
+    items: {
+      name: LocalizedString;
+      file: string;
+    }[];
+  };
 }
 
 export const aboutData: AboutData = {
@@ -133,5 +141,19 @@ export const aboutData: AboutData = {
       button: { mn: "Вэб хуудас руу очих", en: "Visit Website", ru: "Посетить веб-сайт" }
     },
     disclaimer: { mn: "Бид хууль тогтоомжийг бүрэн дагаж мөрдөж, үйлчлүүлэгчдийнхээ эрх ашгийг хамгаалахыг эрхэмлэдэг.", en: "We fully comply with laws and regulations and value protecting our customers' interests.", ru: "Мы полностью соблюдаем законы и правила и ценим защиту интересов наших клиентов." }
+  },
+  reports: {
+    title: { mn: "Тайлан ба баримт бичиг", en: "Reports & Documents", ru: "Отчеты и документы" },
+    subtitle: { mn: "Манай үйл ажиллагааны тайлан болон бодлого, дүрмүүдтэй танилцана уу", en: "View our activity reports and policies", ru: "Ознакомьтесь с нашими отчетами о деятельности и политиками" },
+    items: [
+      {
+        name: { mn: "2024 оны үйл ажиллагааны тайлан", en: "2024 Activity Report", ru: "Отчет о деятельности за 2024 год" },
+        file: "/2024-оны-үйл-ажиллагааны-тайлан.pdf"
+      },
+      {
+        name: { mn: "Ашиг сонирхлын зөрчлөөс сэргийлэх дүрэм", en: "Conflict of Interest Prevention Policy", ru: "Политика предотвращения конфликта интересов" },
+        file: "/Ашиг сонирхлын зөрчлөөс сэргийлэх дурэм.pdf"
+      }
+    ]
   }
 };
