@@ -4,8 +4,5 @@
   "devCommand": "npm run dev",
   "installCommand": "npm install",
   "framework": "vite",
-  "regions": ["sin1"],
-  "env": {
-    "VITE_STRAPI_URL": "@vite_strapi_url"
-  }
+  "regions": ["sin1"]
 }
