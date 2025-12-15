@@ -1,0 +1,216 @@
+@import './typography.css';
+@custom-variant dark (&:is(.dark *));
+
+/**
+ * ═══════════════════════════════════════════════════════════════════════════
+ * ENKH FINANCE UI SYSTEM
+ * ═══════════════════════════════════════════════════════════════════════════
+ * 
+ * 🟢 BRAND IDENTITY
+ *    • Primary: #346702 (Forest Green)
+ *    • Secondary: #5A9B1A (Light Green)
+ *    • Gradient: linear-gradient(135deg, #346702 0%, #5A9B1A 100%)
+ * 
+ * 🟢 ANIMATION RULES
+ *    • ✅ Time-based: animate={{ y: [0, -8, 0] }}
+ *    • ✅ Entry-based: whileInView with viewport={{ once: true }}
+ *    • ❌ Scroll-depth: NO useScroll
+ *    • Transform intensity: 5-10% max
+ * 
+ * 🟢 SPACING SYSTEM
+ *    • Grid: 4px / 8px
+ *    • Label->Input: 6-8px
+ *    • Input->Input: 16-20px
+ * 
+ * ═══════════════════════════════════════════════════════════════════════════
+ */
+
+:root {
+  /* Typography Scale */
+  --font-size: 16px;
+  
+  /* Brand Colors - Enkh Finance */
+  --primary: #346702;
+  --primary-foreground: #ffffff;
+  
+  --secondary: #5A9B1A;
+  --secondary-foreground: #ffffff;
+  
+  --accent: #F0F7E8;
+  --accent-foreground: #346702;
+  
+  /* Backgrounds */
+  --background: #F8FBF5;
+  --foreground: #1A2B2A;
+  
+  --card: #FFFFFF;
+  --card-foreground: #1A2B2A;
+  
+  --popover: #FFFFFF;
+  --popover-foreground: #1A2B2A;
+  
+  /* UI Elements */
+  --muted: #FAFBFB;
+  --muted-foreground: #7A8D8B;
+  
+  --border: #D4E8C0;
+  --input: #FAFBFB; /* Background for inputs */
+  --input-border: #D4E8C0;
+  
+  --ring: #346702; /* Focus ring */
+  
+  /* Status Colors */
+  --destructive: #D63031;
+  --destructive-foreground: #ffffff;
+  
+  --success: #346702;
+  --warning: #FF9F43;
+  
+  /* Chart Colors (derived from brand or defaults) */
+  --chart-1: #346702;
+  --chart-2: #5A9B1A;
+  --chart-3: #6BB01D;
+  --chart-4: #2A5001;
+  --chart-5: #1A2B2A;
+
+  /* Radius */
+  --radius: 0.875rem; /* 14px */
+  
+  /* Sidebar (if used) */
+  --sidebar: #FFFFFF;
+  --sidebar-foreground: #1A2B2A;
+  --sidebar-primary: #346702;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #F0F7E8;
+  --sidebar-accent-foreground: #346702;
+  --sidebar-border: #D4E8C0;
+  --sidebar-ring: #346702;
+
+  /* Typography Variables */
+  --text-xs: 0.75rem;      /* 12px */
+  --text-sm: 0.875rem;     /* 14px */
+  --text-base: 1rem;       /* 16px */
+  --text-lg: 1.125rem;     /* 18px */
+  --text-xl: 1.25rem;      /* 20px */
+  --text-2xl: 1.5rem;      /* 24px */
+  --text-3xl: 1.875rem;    /* 30px */
+  --text-4xl: 2.25rem;     /* 36px */
+  --text-5xl: 3rem;        /* 48px */
+  --text-6xl: 3.75rem;     /* 60px */
+
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+}
+
+.dark {
+  /* Dark mode overrides if needed, currently sticking to light/premium financial look */
+  --background: #1A2B2A;
+  --foreground: #FFFFFF;
+  --card: #2A3837;
+  --card-foreground: #FFFFFF;
+  --popover: #2A3837;
+  --popover-foreground: #FFFFFF;
+  --primary: #346702;
+  --primary-foreground: #FFFFFF;
+  --secondary: #5A9B1A;
+  --secondary-foreground: #FFFFFF;
+  --muted: #2A3837;
+  --muted-foreground: #7A8D8B;
+  --accent: #2A3837;
+  --accent-foreground: #FFFFFF;
+  --destructive: #D63031;
+  --destructive-foreground: #FFFFFF;
+  --border: #2A3837;
+  --input: #2A3837;
+  --ring: #346702;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    /* Global Animated Background - Soft Drift with Enkh Finance colors */
+    background: linear-gradient(135deg, #F8FBF5 0%, #F0F7E8 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+
+  /* Typography Defaults - Handled by typography.css */
+  body, p, input, button {
+    font-family: 'Inter', 'Roboto', sans-serif;
+  }
+}
+
+/* Global Utility Classes for Spacing System */
+@layer utilities {
+  .spacing-label-input {
+    @apply mb-2; /* 8px */
+  }
+  
+  .spacing-input-input {
+    @apply mb-5; /* 20px */
+  }
+  
+  .form-section-gap {
+    @apply mb-6; /* 24px */
+  }
+}
+
+html {
+  font-size: var(--font-size);
+  scroll-behavior: auto; /* Disable smooth scrolling for instant page loads */
+}
+
+/* Global UX Standards - Scroll & Layout Stability */
+* {
+  scroll-behavior: auto !important;
+}
+
+body {
+  overflow-x: hidden;
+  position: relative;
+}

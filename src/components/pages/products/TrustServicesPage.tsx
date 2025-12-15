@@ -1,0 +1,70 @@
+import { loanProducts } from '../../../data/loanProducts';
+import ProductHero from '../../products/detail/ProductHero';
+import ProductOverview from '../../products/detail/ProductOverview';
+import ProductTerms from '../../products/detail/ProductTerms';
+import ProductDetailTabs from '../../products/detail/ProductDetailTabs';
+import ProductFAQ from '../../products/detail/ProductFAQ';
+import CTASection from '../../products/detail/CTASection';
+import TrustServicesQuote from '../../calculators/TrustServicesQuote';
+import { useLanguage } from '../../../contexts/LanguageContext';
+import { useEffect } from 'react';
+
+interface PageProps {
+  onNavigate: (page: any) => void;
+}
+
+export function TrustServicesPage({ onNavigate }: PageProps) {
+  const { locale } = useLanguage();
+  const product = loanProducts.trustServices;
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
+  return (
+    <div className="min-h-screen bg-background animate-in fade-in duration-500">
+      <ProductHero 
+        product={product}
+        language={locale}
+      />
+      
+      <ProductOverview 
+        product={product}
+        language={locale}
+      />
+      
+      <ProductTerms 
+        terms={product.terms}
+        language={locale}
+        productId={product.id}
+      />
+      
+      <section id="calculator" className="py-16 container mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-4xl mx-auto">
+          <h2 className="text-2xl font-bold mb-8 text-center">
+            {locale === 'mn' ? 'Санал авах' : locale === 'ru' ? 'Запросить предложение' : 'Request Quote'}
+          </h2>
+          <TrustServicesQuote 
+            language={locale}
+          />
+        </div>
+      </section>
+      
+      <ProductDetailTabs 
+        product={product}
+        language={locale}
+      />
+      
+      <ProductFAQ 
+        faqs={product.faq}
+        language={locale}
+      />
+      
+      <CTASection 
+        productName={product.name[locale]}
+        language={locale}
+        onNavigate={onNavigate}
+      />
+    </div>
+  );
+}

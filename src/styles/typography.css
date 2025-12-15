@@ -1,0 +1,57 @@
+/* 
+   Enkh Finance Typography System 
+   Scale: Major Third (1.250) 
+*/
+
+:root {
+  --font-heading: 'Inter', 'Montserrat', sans-serif;
+  --font-body: 'Inter', 'Roboto', sans-serif;
+  
+  /* Heading Scale */
+  --h1-size: 3.5rem;   /* 56px */
+  --h2-size: 2.5rem;   /* 40px */
+  --h3-size: 1.75rem;  /* 28px */
+  --h4-size: 1.5rem;   /* 24px */
+  
+  /* Mobile Scale */
+  --h1-mobile: 2.5rem; /* 40px */
+  --h2-mobile: 2rem;   /* 32px */
+  --h3-mobile: 1.5rem; /* 24px */
+}
+
+/* Base Reset & Hierarchy */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  line-height: 1.2;
+  margin-bottom: 1rem;
+  /* Note: No default color set here to allow text-white/text-primary overrides to work easily */
+}
+
+h1 {
+  font-size: var(--h1-size);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: var(--h2-size);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+h3 {
+  font-size: var(--h3-size);
+  font-weight: 700;
+}
+
+h4 {
+  font-size: var(--h4-size);
+  font-weight: 600;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  h1 { font-size: var(--h1-mobile); }
+  h2 { font-size: var(--h2-mobile); }
+  h3 { font-size: var(--h3-mobile); }
+}
