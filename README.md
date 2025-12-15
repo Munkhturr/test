@@ -9,6 +9,17 @@ Financial management application built with React, TypeScript, and Vite. Feature
 - 🚀 [Production App](https://enkh-finance-frontend.vercel.app) *(update after deployment)*
 - 🔧 [Backend API](https://enkh-finance-backend-production.up.railway.app)
 
+## Features
+
+- 🌐 **Multilingual Support** - Mongolian, English, Russian
+- 📱 **Responsive Design** - Optimized for all devices
+- 💰 **Loan Products** - Consumer, Business, Car, Express loans & Trust services
+- 📊 **Interactive Calculators** - Real-time loan payment calculations
+- 📝 **Dynamic Applications** - Smart multi-step loan application forms
+- 📄 **Document Portal** - Downloadable annual reports and policies
+- 🏢 **Company Info** - Complete about us with license information
+- 📰 **News & Updates** - Latest financial news and announcements
+
 ## Tech Stack
 
 - **Frontend**: React 18, TypeScript, Vite
