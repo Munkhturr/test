@@ -1,8 +1,13 @@
 # Enkh Finance
 
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/dreamon2025mn-dotcom/enkh-finance-frontend)
+
 Financial management application built with React, TypeScript, and Vite. Features a modern UI with shadcn/ui components and integrates with a Strapi backend.
 
-Original design: [Figma](https://www.figma.com/design/O9dcvoSmgN2nhEK3HRH84h/Enkh-finance)
+**Links:**
+- 🎨 [Figma Design](https://www.figma.com/design/O9dcvoSmgN2nhEK3HRH84h/Enkh-finance)
+- 🚀 [Production App](https://enkh-finance-frontend.vercel.app) *(update after deployment)*
+- 🔧 [Backend API](https://enkh-finance-backend-production.up.railway.app)
 
 ## Tech Stack
 
