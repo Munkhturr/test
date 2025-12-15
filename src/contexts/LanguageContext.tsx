@@ -204,9 +204,8 @@ const translations: Record<Locale, Record<string, string>> = {
     delete_button: "Устгах",
     view_all_products: "Бүх бүтээгдэхүүн харах",
     learn_more: "Дэлгэрэнгүй",
-    
+
     // New additions
-    nav_home: "Нүүр",
     footer_rights: "БҮХ ЭРХ ХУУЛИАР ХАМГААЛАГДСАН.",
     news_title: "Мэдээ мэдээлэл",
     news_subtitle: "Харилцагч танд дуулгах шинэлэг мэдээ, мэдээлэл",
@@ -385,7 +384,6 @@ const translations: Record<Locale, Record<string, string>> = {
     learn_more: "Learn More",
 
     // New additions
-    nav_home: "Home",
     footer_rights: "ALL RIGHTS RESERVED.",
     news_title: "News & Information",
     news_subtitle: "Latest news and updates for our customers",
@@ -562,9 +560,8 @@ const translations: Record<Locale, Record<string, string>> = {
     delete_button: "Удалить",
     view_all_products: "Все продукты",
     learn_more: "Подробнее",
-    
+
     // New additions
-    nav_home: "Главная",
     footer_rights: "ВСЕ ПРАВА ЗАЩИЩЕНЫ.",
     news_title: "Новости и информация",
     news_subtitle: "Последние новости и обновления для наших клиентов",
