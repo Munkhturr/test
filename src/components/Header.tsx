@@ -61,7 +61,7 @@ export function Header({ currentPage, onNavigate }: HeaderProps) {
               className="hover:opacity-80 transition-opacity duration-300"
             >
               <div className={`relative transition-all duration-500 ${
-                scrolled ? 'h-8 w-8' : 'h-10 w-48'
+                scrolled ? 'h-10 w-10' : 'h-14 w-64'
               }`}>
                 <LogoSymbol variant={scrolled ? 'symbol' : 'full'} />
               </div>
@@ -105,13 +105,10 @@ export function Header({ currentPage, onNavigate }: HeaderProps) {
                     className="cursor-pointer p-4 rounded-lg hover:bg-accent transition-colors"
                   >
                     <div className="flex items-start gap-4">
-                      <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-primary to-secondary flex items-center justify-center flex-shrink-0">
-                        <Package className="h-6 w-6 text-white" />
+                      <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-secondary flex items-center justify-center flex-shrink-0">
+                        <Package className="h-5 w-5 text-white" />
                       </div>
-                      <div className="flex flex-col gap-1">
-                        <span className="font-medium">{t('nav_loan_products')}</span>
-                        <span className="text-xs text-muted-foreground leading-relaxed">{t('nav_loan_products_desc')}</span>
-                      </div>
+                      <span className="font-medium">{t('nav_loan_products')}</span>
                     </div>
                   </DropdownMenuItem>
 
@@ -120,13 +117,10 @@ export function Header({ currentPage, onNavigate }: HeaderProps) {
                     className="cursor-pointer p-4 rounded-lg hover:bg-accent transition-colors"
                   >
                     <div className="flex items-start gap-4">
-                      <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-green-500 to-green-600 flex items-center justify-center flex-shrink-0">
-                        <Calculator className="h-6 w-6 text-white" />
+                      <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-secondary flex items-center justify-center flex-shrink-0">
+                        <Calculator className="h-5 w-5 text-white" />
                       </div>
-                      <div className="flex flex-col gap-1">
-                        <span className="font-medium">{t('nav_calculator')}</span>
-                        <span className="text-xs text-muted-foreground leading-relaxed">{t('nav_calculator_desc')}</span>
-                      </div>
+                      <span className="font-medium">{t('nav_calculator')}</span>
                     </div>
                   </DropdownMenuItem>
 
@@ -135,13 +129,10 @@ export function Header({ currentPage, onNavigate }: HeaderProps) {
                     className="cursor-pointer p-4 rounded-lg hover:bg-accent transition-colors"
                   >
                     <div className="flex items-start gap-4">
-                      <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-500 to-purple-600 flex items-center justify-center flex-shrink-0">
-                        <FileText className="h-6 w-6 text-white" />
+                      <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-secondary flex items-center justify-center flex-shrink-0">
+                        <FileText className="h-5 w-5 text-white" />
                       </div>
-                      <div className="flex flex-col gap-1">
-                        <span className="font-medium">{t('nav_apply')}</span>
-                        <span className="text-xs text-muted-foreground leading-relaxed">{t('nav_apply_desc')}</span>
-                      </div>
+                      <span className="font-medium">{t('nav_apply')}</span>
                     </div>
                   </DropdownMenuItem>
                 </DropdownMenuContent>
@@ -169,13 +160,10 @@ export function Header({ currentPage, onNavigate }: HeaderProps) {
                     className="cursor-pointer p-4 rounded-lg hover:bg-accent transition-colors"
                   >
                     <div className="flex items-start gap-4">
-                      <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center flex-shrink-0">
-                        <Briefcase className="h-6 w-6 text-white" />
+                      <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-secondary flex items-center justify-center flex-shrink-0">
+                        <Briefcase className="h-5 w-5 text-white" />
                       </div>
-                      <div className="flex flex-col gap-1">
-                        <span className="font-medium">{t('nav_trust_products')}</span>
-                        <span className="text-xs text-muted-foreground leading-relaxed">{t('nav_trust_products_desc')}</span>
-                      </div>
+                      <span className="font-medium">{t('nav_trust_products')}</span>
                     </div>
                   </DropdownMenuItem>
                 </DropdownMenuContent>
@@ -203,13 +191,10 @@ export function Header({ currentPage, onNavigate }: HeaderProps) {
                     className="cursor-pointer p-4 rounded-lg hover:bg-accent transition-colors"
                   >
                     <div className="flex items-start gap-4">
-                      <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-cyan-500 to-cyan-600 flex items-center justify-center flex-shrink-0">
-                        <Newspaper className="h-6 w-6 text-white" />
+                      <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-secondary flex items-center justify-center flex-shrink-0">
+                        <Newspaper className="h-5 w-5 text-white" />
                       </div>
-                      <div className="flex flex-col gap-1">
-                        <span className="font-medium">{t('nav_news_list')}</span>
-                        <span className="text-xs text-muted-foreground leading-relaxed">{t('nav_news_list_desc')}</span>
-                      </div>
+                      <span className="font-medium">{t('nav_news_list')}</span>
                     </div>
                   </DropdownMenuItem>
                 </DropdownMenuContent>
@@ -237,13 +222,10 @@ export function Header({ currentPage, onNavigate }: HeaderProps) {
                     className="cursor-pointer p-4 rounded-lg hover:bg-accent transition-colors"
                   >
                     <div className="flex items-start gap-4">
-                      <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-orange-500 to-orange-600 flex items-center justify-center flex-shrink-0">
-                        <Building2 className="h-6 w-6 text-white" />
+                      <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-secondary flex items-center justify-center flex-shrink-0">
+                        <Building2 className="h-5 w-5 text-white" />
                       </div>
-                      <div className="flex flex-col gap-1">
-                        <span className="font-medium">{t('nav_about_us')}</span>
-                        <span className="text-xs text-muted-foreground leading-relaxed">{t('nav_about_us_desc')}</span>
-                      </div>
+                      <span className="font-medium">{t('nav_about_us')}</span>
                     </div>
                   </DropdownMenuItem>
 
@@ -252,58 +234,10 @@ export function Header({ currentPage, onNavigate }: HeaderProps) {
                     className="cursor-pointer p-4 rounded-lg hover:bg-accent transition-colors"
                   >
                     <div className="flex items-start gap-4">
-                      <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-indigo-500 to-indigo-600 flex items-center justify-center flex-shrink-0">
-                        <Building2 className="h-6 w-6 text-white" />
+                      <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-secondary flex items-center justify-center flex-shrink-0">
+                        <Building2 className="h-5 w-5 text-white" />
                       </div>
-                      <div className="flex flex-col gap-1">
-                        <span className="font-medium">{t('nav_company_structure')}</span>
-                        <span className="text-xs text-muted-foreground leading-relaxed">{t('nav_company_structure_desc')}</span>
-                      </div>
-                    </div>
-                  </DropdownMenuItem>
-
-                  <DropdownMenuItem 
-                    onClick={() => onNavigate('board')} 
-                    className="cursor-pointer p-4 rounded-lg hover:bg-accent transition-colors"
-                  >
-                    <div className="flex items-start gap-4">
-                      <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-violet-500 to-violet-600 flex items-center justify-center flex-shrink-0">
-                        <Users className="h-6 w-6 text-white" />
-                      </div>
-                      <div className="flex flex-col gap-1">
-                        <span className="font-medium">{t('nav_board')}</span>
-                        <span className="text-xs text-muted-foreground leading-relaxed">{t('nav_board_desc')}</span>
-                      </div>
-                    </div>
-                  </DropdownMenuItem>
-
-                  <DropdownMenuItem 
-                    onClick={() => onNavigate('governance')} 
-                    className="cursor-pointer p-4 rounded-lg hover:bg-accent transition-colors"
-                  >
-                    <div className="flex items-start gap-4">
-                      <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-rose-500 to-rose-600 flex items-center justify-center flex-shrink-0">
-                        <FileCheck className="h-6 w-6 text-white" />
-                      </div>
-                      <div className="flex flex-col gap-1">
-                        <span className="font-medium">{t('nav_governance')}</span>
-                        <span className="text-xs text-muted-foreground leading-relaxed">{t('nav_governance_desc')}</span>
-                      </div>
-                    </div>
-                  </DropdownMenuItem>
-
-                  <DropdownMenuItem 
-                    onClick={() => onNavigate('regulatory')} 
-                    className="cursor-pointer p-4 rounded-lg hover:bg-accent transition-colors"
-                  >
-                    <div className="flex items-start gap-4">
-                      <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-500 to-amber-600 flex items-center justify-center flex-shrink-0">
-                        <Scale className="h-6 w-6 text-white" />
-                      </div>
-                      <div className="flex flex-col gap-1">
-                        <span className="font-medium">{t('nav_regulatory')}</span>
-                        <span className="text-xs text-muted-foreground leading-relaxed">{t('nav_regulatory_desc')}</span>
-                      </div>
+                      <span className="font-medium">{t('nav_company_structure')}</span>
                     </div>
                   </DropdownMenuItem>
 
@@ -312,13 +246,10 @@ export function Header({ currentPage, onNavigate }: HeaderProps) {
                     className="cursor-pointer p-4 rounded-lg hover:bg-accent transition-colors"
                   >
                     <div className="flex items-start gap-4">
-                      <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-teal-500 to-teal-600 flex items-center justify-center flex-shrink-0">
-                        <Phone className="h-6 w-6 text-white" />
+                      <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-secondary flex items-center justify-center flex-shrink-0">
+                        <Phone className="h-5 w-5 text-white" />
                       </div>
-                      <div className="flex flex-col gap-1">
-                        <span className="font-medium">{t('nav_contact')}</span>
-                        <span className="text-xs text-muted-foreground leading-relaxed">{t('nav_contact_desc')}</span>
-                      </div>
+                      <span className="font-medium">{t('nav_contact')}</span>
                     </div>
                   </DropdownMenuItem>
                 </DropdownMenuContent>

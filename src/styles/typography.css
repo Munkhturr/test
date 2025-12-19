@@ -4,19 +4,19 @@
 */
 
 :root {
-  --font-heading: 'Inter', 'Montserrat', sans-serif;
-  --font-body: 'Inter', 'Roboto', sans-serif;
+  --font-heading: 'Inter', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
   
   /* Heading Scale */
-  --h1-size: 3.5rem;   /* 56px */
-  --h2-size: 2.5rem;   /* 40px */
-  --h3-size: 1.75rem;  /* 28px */
-  --h4-size: 1.5rem;   /* 24px */
-  
+  --h1-size: 2.75rem;  /* 44px */
+  --h2-size: 2rem;     /* 32px */
+  --h3-size: 1.5rem;   /* 24px */
+  --h4-size: 1.25rem;  /* 20px */
+
   /* Mobile Scale */
-  --h1-mobile: 2.5rem; /* 40px */
-  --h2-mobile: 2rem;   /* 32px */
-  --h3-mobile: 1.5rem; /* 24px */
+  --h1-mobile: 2rem;   /* 32px */
+  --h2-mobile: 1.75rem; /* 28px */
+  --h3-mobile: 1.25rem; /* 20px */
 }
 
 /* Base Reset & Hierarchy */

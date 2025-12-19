@@ -181,7 +181,7 @@
 
   /* Typography Defaults - Handled by typography.css */
   body, p, input, button {
-    font-family: 'Inter', 'Roboto', sans-serif;
+    font-family: 'Inter', system-ui, sans-serif;
   }
 }
 

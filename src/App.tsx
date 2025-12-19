@@ -23,17 +23,72 @@ import { LanguageProvider, useLanguage } from './contexts/LanguageContext';
 
 export type Page = 'home' | 'about' | 'products' | 'calculator' | 'application' | 'contact' | 'faq' | 'reports' | 'car-loan' | 'express-loan' | 'consumer-loan' | 'business-loan' | 'trust-services' | 'news' | 'news-detail' | 'company-structure' | 'board' | 'governance' | 'regulatory';
 
+// Map page names to URL slugs
+const pageToSlug: Record<Page, string> = {
+  'home': '',
+  'about': 'about',
+  'products': 'products',
+  'calculator': 'calculator',
+  'application': 'application',
+  'contact': 'contact',
+  'faq': 'faq',
+  'reports': 'reports',
+  'car-loan': 'car-loan',
+  'express-loan': 'express-loan',
+  'consumer-loan': 'consumer-loan',
+  'business-loan': 'business-loan',
+  'trust-services': 'trust-services',
+  'news': 'news',
+  'news-detail': 'news',
+  'company-structure': 'company-structure',
+  'board': 'board',
+  'governance': 'governance',
+  'regulatory': 'regulatory'
+};
+
+// Get page from URL hash
+function getPageFromHash(): { page: Page; newsId?: string } {
+  const hash = window.location.hash.slice(2); // Remove #/
+  if (!hash) return { page: 'home' };
+
+  // Check for news detail: /news/[id]
+  if (hash.startsWith('news/')) {
+    const newsId = hash.slice(5);
+    return { page: 'news-detail', newsId };
+  }
+
+  // Find matching page
+  const entry = Object.entries(pageToSlug).find(([_, slug]) => slug === hash);
+  return { page: (entry?.[0] as Page) || 'home' };
+}
+
 function AppContent() {
-  const [currentPage, setCurrentPage] = useState<Page>('home');
-  const [selectedNewsId, setSelectedNewsId] = useState<string | null>(null);
+  const initialRoute = getPageFromHash();
+  const [currentPage, setCurrentPage] = useState<Page>(initialRoute.page);
+  const [selectedNewsId, setSelectedNewsId] = useState<string | null>(initialRoute.newsId || null);
   const [selectedNews, setSelectedNews] = useState<NewsArticle | null>(null);
   const [loadingNews, setLoadingNews] = useState(false);
   const { locale } = useLanguage();
+
+  // Listen for browser back/forward
+  useEffect(() => {
+    const handleHashChange = () => {
+      const { page, newsId } = getPageFromHash();
+      setCurrentPage(page);
+      if (newsId) setSelectedNewsId(newsId);
+    };
+
+    window.addEventListener('hashchange', handleHashChange);
+    return () => window.removeEventListener('hashchange', handleHashChange);
+  }, []);
 
   // Custom navigation handler that supports news ID
   const handleNavigation = (page: Page, newsId?: string) => {
     if (page === 'news-detail' && newsId) {
       setSelectedNewsId(newsId);
+      window.location.hash = `/${pageToSlug[page]}/${newsId}`;
+    } else {
+      window.location.hash = `/${pageToSlug[page]}`;
     }
     setCurrentPage(page);
   };

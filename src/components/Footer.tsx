@@ -81,10 +81,9 @@ export function Footer({ onNavigate }: FooterProps) {
                   onClick={() => onNavigate('reports')}
                   className="text-sm text-white/80 hover:text-white transition-colors"
                 >
-                  {t('reports_title')}
+                  Ил тод байдлын тайлан
                 </button>
               </li>
-
             </ul>
           </div>
 
