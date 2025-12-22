@@ -1,5 +1,5 @@
 import { Zap, Shield, Smartphone, TrendingUp, Calculator, ArrowRight } from 'lucide-react';
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { Button } from '../ui/button';
 import { Input } from '../ui/input';
 import { Label } from '../ui/label';
@@ -11,7 +11,7 @@ import { PremiumHeroSection } from '../PremiumHeroSection';
 import { LoanDetail } from '../LoanDetailModal';
 import { motion } from 'motion/react';
 import { useLanguage } from '../../contexts/LanguageContext';
-import { getNewsArticles, getMediaUrl, type NewsArticle } from '../../services/news';
+import { newsData } from '../../data/news';
 import enkhFinanceSymbol from "../../assets/a8113a6a7713ca0607f95b1879f21df9fcab979c.png";
 
 type Page = 'home' | 'about' | 'products' | 'calculator' | 'application' | 'contact' | 'faq' | 'reports' | 'car-loan' | 'express-loan' | 'trust-services' | 'news' | 'news-detail' | 'company-structure' | 'board' | 'governance' | 'regulatory';
@@ -23,30 +23,6 @@ interface HomeProps {
 export function Home({ onNavigate }: HomeProps) {
   const { t, locale } = useLanguage();
   const [loanAmount, setLoanAmount] = useState('10000000');
-  const [newsArticles, setNewsArticles] = useState<NewsArticle[]>([]);
-  const [loadingNews, setLoadingNews] = useState(true);
-
-  // Fetch news articles from Strapi
-  useEffect(() => {
-    async function fetchNews() {
-      try {
-        setLoadingNews(true);
-        const response = await getNewsArticles({
-          locale,
-          status: 'published',
-          sort: 'publishedDate:desc',
-          pageSize: 3, // Only show 3 latest news on home page
-        });
-        setNewsArticles(response.data);
-      } catch (error) {
-        console.error('Failed to fetch news:', error);
-      } finally {
-        setLoadingNews(false);
-      }
-    }
-
-    fetchNews();
-  }, [locale]);
   const [loanTerm, setLoanTerm] = useState('12');
   const [monthlyPayment, setMonthlyPayment] = useState<string>('');
 
@@ -318,48 +294,17 @@ export function Home({ onNavigate }: HomeProps) {
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {loadingNews ? (
-              // Loading skeleton
-              Array.from({ length: 3 }).map((_, i) => (
-                <div key={i} className="bg-card rounded-lg border border-border p-6 animate-pulse">
-                  <div className="h-48 bg-muted rounded-lg mb-4"></div>
-                  <div className="h-4 bg-muted rounded w-3/4 mb-2"></div>
-                  <div className="h-4 bg-muted rounded w-1/2"></div>
-                </div>
-              ))
-            ) : newsArticles.length > 0 ? (
-              newsArticles.map((news) => (
-                <NewsCard
-                  key={news.documentId}
-                  title={news.title}
-                  date={new Date(news.publishedDate).toLocaleDateString(
-                    locale === 'mn' ? 'mn-MN' : locale === 'ru' ? 'ru-RU' : 'en-US'
-                  )}
-                  excerpt={news.excerpt}
-                  image={getMediaUrl(news.featuredImage?.url)}
-                  onReadMore={() => onNavigate('news-detail', news.documentId)}
-                />
-              ))
-            ) : (
-              <div className="col-span-full text-center py-8 text-muted-foreground">
-                {locale === 'mn' ? 'Мэдээ олдсонгүй' : locale === 'ru' ? 'Новости не найдены' : 'No news found'}
-              </div>
-            )}
+            {newsData.map((news) => (
+              <NewsCard
+                key={news.id}
+                title={news.title[locale]}
+                date={news.date}
+                excerpt={news.excerpt[locale]}
+                image={news.image}
+                onReadMore={() => onNavigate('news-detail', news.id)}
+              />
+            ))}
           </div>
-
-          {/* View All News Button */}
-          {!loadingNews && newsArticles.length > 0 && (
-            <div className="text-center mt-12">
-              <Button
-                onClick={() => onNavigate('news')}
-                variant="outline"
-                className="rounded-full border-primary text-primary hover:bg-primary hover:text-white"
-              >
-                {locale === 'mn' ? 'Бүх мэдээ үзэх' : locale === 'ru' ? 'Все новости' : 'View All News'}
-                <ArrowRight className="ml-2 h-4 w-4" />
-              </Button>
-            </div>
-          )}
         </div>
       </section>
 
@@ -419,19 +364,6 @@ export function Home({ onNavigate }: HomeProps) {
             <div className="absolute -top-[20%] -left-[10%] w-[70%] h-[70%] bg-[#1B5E5A]/40 blur-[100px] rounded-full mix-blend-screen pointer-events-none" />
             <div className="absolute -bottom-[20%] -right-[10%] w-[60%] h-[60%] bg-[#C9A961]/30 blur-[100px] rounded-full mix-blend-screen pointer-events-none" />
             
-            {/* Rotating Logo Watermark */}
-            <motion.div
-              className="absolute left-[-20%] top-[-50%] w-[100%] h-[200%] opacity-[0.07] pointer-events-none"
-              animate={{ rotate: 360 }}
-              transition={{ duration: 150, repeat: Infinity, ease: "linear" }}
-            >
-               <img 
-                 src={enkhFinanceSymbol} 
-                 alt="" 
-                 className="w-full h-full object-contain" 
-               />
-            </motion.div>
-
             {/* Subtle Overlay Grid */}
             <div 
               className="absolute inset-0 opacity-20" 

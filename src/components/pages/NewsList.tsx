@@ -1,11 +1,11 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { Calendar, Search, TrendingUp, Clock, ArrowRight } from 'lucide-react';
 import { NewsCard } from '../NewsCard';
+import { newsData } from '../../data/news';
 import { useLanguage } from '../../contexts/LanguageContext';
 import { Input } from '../ui/input';
 import { Button } from '../ui/button';
 import { Badge } from '../ui/badge';
-import { getNewsArticles, getMediaUrl, type NewsArticle } from '../../services/news';
 
 type Page = 'home' | 'about' | 'products' | 'calculator' | 'application' | 'contact' | 'faq' | 'reports' | 'car-loan' | 'express-loan' | 'trust-services' | 'news' | 'news-detail' | 'company-structure' | 'board' | 'governance' | 'regulatory';
 
@@ -16,47 +16,20 @@ interface NewsListProps {
 export function NewsList({ onNavigate }: NewsListProps) {
   const { t, locale } = useLanguage();
   const [searchQuery, setSearchQuery] = useState('');
-  const [newsArticles, setNewsArticles] = useState<NewsArticle[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-
-  // Fetch news articles from Strapi
-  useEffect(() => {
-    async function fetchNews() {
-      try {
-        setLoading(true);
-        const response = await getNewsArticles({
-          locale,
-          status: 'published',
-          sort: 'publishedDate:desc',
-          pageSize: 20,
-        });
-        setNewsArticles(response.data);
-        setError(null);
-      } catch (err) {
-        console.error('Failed to fetch news:', err);
-        setError('Failed to load news articles');
-      } finally {
-        setLoading(false);
-      }
-    }
-
-    fetchNews();
-  }, [locale]);
 
   // Filter news based on search query
-  const filteredNews = newsArticles.filter((news) => {
-    const title = news.title.toLowerCase();
-    const excerpt = news.excerpt.toLowerCase();
+  const filteredNews = newsData.filter((news) => {
+    const title = news.title[locale].toLowerCase();
+    const excerpt = news.excerpt[locale].toLowerCase();
     const query = searchQuery.toLowerCase();
     return title.includes(query) || excerpt.includes(query);
   });
 
   // Get featured news (latest one)
-  const featuredNews = newsArticles.find(news => news.featured) || newsArticles[0];
+  const featuredNews = newsData[0];
 
   // Get recent news (excluding featured)
-  const recentNews = newsArticles.filter(news => news.id !== featuredNews?.id);
+  const recentNews = newsData.slice(1);
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-gray-50 to-white">
@@ -100,7 +73,7 @@ export function NewsList({ onNavigate }: NewsListProps) {
               <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-primary/10 mb-3">
                 <Calendar className="h-6 w-6 text-primary" />
               </div>
-              <div className="text-3xl text-primary mb-1">{newsArticles.length}</div>
+              <div className="text-3xl text-primary mb-1">{newsData.length}</div>
               <div className="text-sm text-muted-foreground">
                 {locale === 'mn' ? 'Нийт мэдээ' : locale === 'ru' ? 'Всего новостей' : 'Total News'}
               </div>
@@ -146,8 +119,8 @@ export function NewsList({ onNavigate }: NewsListProps) {
                   {/* Image Side */}
                   <div className="relative h-64 md:h-full min-h-[400px]">
                     <img
-                      src={getMediaUrl(featuredNews.featuredImage?.url) || 'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c'}
-                      alt={featuredNews.title}
+                      src={featuredNews.image}
+                      alt={featuredNews.title[locale]}
                       className="w-full h-full object-cover"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent"></div>
@@ -155,7 +128,7 @@ export function NewsList({ onNavigate }: NewsListProps) {
                     {/* Date Badge */}
                     <div className="absolute top-6 left-6 bg-white/95 backdrop-blur-sm rounded-xl px-4 py-3 flex items-center gap-2 shadow-lg">
                       <Calendar className="h-5 w-5 text-primary" />
-                      <span className="text-foreground">{new Date(featuredNews.publishedDate).toLocaleDateString(locale === 'mn' ? 'mn-MN' : locale === 'ru' ? 'ru-RU' : 'en-US')}</span>
+                      <span className="text-foreground">{featuredNews.date}</span>
                     </div>
 
                     {/* Featured Badge */}
@@ -169,13 +142,13 @@ export function NewsList({ onNavigate }: NewsListProps) {
                   {/* Content Side */}
                   <div className="p-8 md:p-12 flex flex-col justify-center">
                     <h3 className="text-foreground mb-4">
-                      {featuredNews.title}
+                      {featuredNews.title[locale]}
                     </h3>
                     <p className="text-muted-foreground mb-6 leading-relaxed">
-                      {featuredNews.excerpt}
+                      {featuredNews.excerpt[locale]}
                     </p>
                     <Button
-                      onClick={() => onNavigate('news-detail' as Page, featuredNews.documentId)}
+                      onClick={() => onNavigate('news-detail' as Page, featuredNews.id)}
                       className="bg-primary hover:bg-secondary text-white rounded-full w-fit group"
                     >
                       {locale === 'mn' ? 'Дэлгэрэнгүй унших' : locale === 'ru' ? 'Читать далее' : 'Read More'}
@@ -221,11 +194,11 @@ export function NewsList({ onNavigate }: NewsListProps) {
                 {(searchQuery ? filteredNews : recentNews).map((news) => (
                   <NewsCard
                     key={news.id}
-                    title={news.title}
-                    date={new Date(news.publishedDate).toLocaleDateString(locale === 'mn' ? 'mn-MN' : locale === 'ru' ? 'ru-RU' : 'en-US')}
-                    excerpt={news.excerpt}
-                    image={getMediaUrl(news.featuredImage?.url)}
-                    onReadMore={() => onNavigate('news-detail' as Page, news.documentId)}
+                    title={news.title[locale]}
+                    date={news.date}
+                    excerpt={news.excerpt[locale]}
+                    image={news.image}
+                    onReadMore={() => onNavigate('news-detail' as Page, news.id)}
                   />
                 ))}
               </div>

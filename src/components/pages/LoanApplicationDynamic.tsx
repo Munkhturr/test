@@ -13,8 +13,7 @@ import {
   SelectValue,
 } from '../ui/select';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '../ui/card';
-import { getLoanProducts, type LoanProduct } from '../../services/loanProducts';
-import { submitLoanApplication, type LoanApplicationData } from '../../services/loanApplications';
+import { loanProducts, LoanProduct, LocalizedString } from '../../data/loanProducts';
 
 type Page = 'home' | 'about' | 'products' | 'calculator' | 'application' | 'contact' | 'faq' | 'reports';
 
@@ -28,10 +27,6 @@ export function LoanApplication({ onNavigate }: LoanApplicationProps) {
   const [submitted, setSubmitted] = useState(false);
   const [agreedToTerms, setAgreedToTerms] = useState(false);
   const [selectedProduct, setSelectedProduct] = useState<LoanProduct | null>(null);
-  const [loanProducts, setLoanProducts] = useState<LoanProduct[]>([]);
-  const [loadingProducts, setLoadingProducts] = useState(true);
-  const [submitting, setSubmitting] = useState(false);
-  const [submitError, setSubmitError] = useState<string | null>(null);
 
   // Dynamic form data state
   const [formData, setFormData] = useState<Record<string, any>>({
@@ -63,86 +58,23 @@ export function LoanApplication({ onNavigate }: LoanApplicationProps) {
     setFormData({ ...formData, [field]: value });
   };
 
-  // Fetch loan products on mount and when language changes
-  useEffect(() => {
-    const fetchProducts = async () => {
-      setLoadingProducts(true);
-      try {
-        const response = await getLoanProducts({ locale: language });
-        setLoanProducts(response.data);
-      } catch (error) {
-        console.error('Failed to fetch loan products:', error);
-      } finally {
-        setLoadingProducts(false);
-      }
-    };
-
-    fetchProducts();
-  }, [language]);
-
   // Update selected product when product is selected
   useEffect(() => {
     if (formData.product) {
-      const product = loanProducts.find(p => p.slug === formData.product);
+      const product = Object.values(loanProducts).find(p => p.id === formData.product);
       setSelectedProduct(product || null);
-
+      
       // Reset to step 1 when product changes
       if (currentStep > 1) {
         setCurrentStep(1);
       }
     }
-  }, [formData.product, loanProducts]);
+  }, [formData.product]);
 
-  const handleSubmit = async () => {
-    if (!agreedToTerms) return;
-
-    setSubmitting(true);
-    setSubmitError(null);
-
-    try {
-      // Prepare application data - only include fields that exist in backend
-      const applicationData: LoanApplicationData = {
-        productSlug: formData.product,
-        productName: selectedProduct?.name || '',
-        amount: Number(formData.amount),
-        term: formData.term ? Number(formData.term) : undefined,
-        lastName: formData.lastName,
-        firstName: formData.firstName,
-        register: formData.register || undefined,
-        dateOfBirth: formData.dateOfBirth || undefined,
-        gender: formData.gender || undefined,
-        hasCoBorrower: formData.hasCoBorrower || false,
-        coLastName: formData.coLastName || undefined,
-        coFirstName: formData.coFirstName || undefined,
-        company: formData.company || undefined,
-        employmentStatus: formData.employmentStatus || undefined,
-        salary: formData.salary ? Number(formData.salary) : undefined,
-        carModel: formData.carModel || undefined,
-        carYear: formData.carYear ? Number(formData.carYear) : undefined,
-        carPrice: formData.carPrice ? Number(formData.carPrice) : undefined,
-        carDownPayment: formData.carDownPayment ? Number(formData.carDownPayment) : undefined,
-        phone: formData.phone,
-        email: formData.email || undefined,
-        address: formData.address || undefined,
-      };
-
-      // Submit to backend
-      await submitLoanApplication(applicationData);
-
-      // Success - show confirmation
+  const handleSubmit = () => {
+    if (agreedToTerms) {
       setSubmitted(true);
       window.scrollTo({ top: 0, behavior: 'instant' });
-    } catch (error) {
-      console.error('Failed to submit application:', error);
-      setSubmitError(
-        language === 'mn'
-          ? 'Хүсэлт илгээхэд алдаа гарлаа. Дахин оролдоно уу.'
-          : language === 'ru'
-          ? 'Ошибка при отправке заявки. Попробуйте еще раз.'
-          : 'Failed to submit application. Please try again.'
-      );
-    } finally {
-      setSubmitting(false);
     }
   };
 
@@ -155,18 +87,7 @@ export function LoanApplication({ onNavigate }: LoanApplicationProps) {
       ];
     }
 
-    // Default form steps - customize based on product category if needed
-    const defaultSteps = [
-      { stepKey: 'product' },
-      { stepKey: 'personal' },
-      { stepKey: 'employment' },
-      ...(selectedProduct.category === 'personal' ? [{ stepKey: 'vehicle' }] : []),
-      { stepKey: 'documents' },
-      { stepKey: 'contact' },
-      { stepKey: 'review' },
-    ];
-
-    const productSteps = defaultSteps.map((step, index) => {
+    const productSteps = selectedProduct.formConfig.steps.map((step, index) => {
       let translationKey = '';
       switch (step.stepKey) {
         case 'product':
@@ -218,10 +139,10 @@ export function LoanApplication({ onNavigate }: LoanApplicationProps) {
   const currentStepKey = steps[currentStep - 1]?.key;
 
   // Get product name in current language
-  const getProductName = (productSlug: string): string => {
-    const product = loanProducts.find(p => p.slug === productSlug);
-    if (!product) return productSlug;
-    return product.name;
+  const getProductName = (productId: string): string => {
+    const product = Object.values(loanProducts).find(p => p.id === productId);
+    if (!product) return productId;
+    return product.name[language as keyof LocalizedString];
   };
 
   if (submitted) {
@@ -266,8 +187,8 @@ export function LoanApplication({ onNavigate }: LoanApplicationProps) {
           <div className="max-w-3xl mx-auto text-center">
             <h1 className="text-primary mb-4">{t('apply_title')}</h1>
             <p className="text-muted-foreground leading-relaxed text-lg">
-              {selectedProduct
-                ? selectedProduct.name
+              {selectedProduct 
+                ? selectedProduct.name[language as keyof LocalizedString]
                 : t('apply_header')}
             </p>
           </div>
@@ -365,17 +286,9 @@ export function LoanApplication({ onNavigate }: LoanApplicationProps) {
                           <SelectValue placeholder={t('nav_loan_products')} />
                         </SelectTrigger>
                         <SelectContent>
-                          {loadingProducts ? (
-                            <SelectItem value="loading" disabled>
-                              {language === 'mn' ? 'Уншиж байна...' : 'Loading...'}
-                            </SelectItem>
-                          ) : (
-                            loanProducts.map((product) => (
-                              <SelectItem key={product.documentId} value={product.slug}>
-                                {product.name}
-                              </SelectItem>
-                            ))
-                          )}
+                          <SelectItem value="express-loan">{t('services_express_loan')}</SelectItem>
+                          <SelectItem value="car-loan">{t('services_car_loan')}</SelectItem>
+                          <SelectItem value="trust-services">{t('services_trust')}</SelectItem>
                         </SelectContent>
                       </Select>
                     </div>
@@ -384,15 +297,15 @@ export function LoanApplication({ onNavigate }: LoanApplicationProps) {
                       <>
                         <div className="grid gap-2">
                           <Label>
-                            {selectedProduct.category === 'trust'
+                            {selectedProduct.id === 'trust-services' 
                               ? t('trust_amount')
                               : t('calc_loan_amount')}
                           </Label>
-                          <Input
+                          <Input 
                             type="text"
                             inputMode="numeric"
-                            className="h-12"
-                            placeholder={`${selectedProduct.minAmount.toLocaleString()} - ${selectedProduct.maxAmount.toLocaleString()}`}
+                            className="h-12" 
+                            placeholder={`${selectedProduct.terms.minAmount.toLocaleString()} - ${selectedProduct.terms.maxAmount.toLocaleString()}`}
                             value={formData.amount ? Number(formData.amount).toLocaleString('en-US') : ''}
                             onChange={(e) => {
                               const value = e.target.value.replace(/[^0-9]/g, '');
@@ -400,21 +313,21 @@ export function LoanApplication({ onNavigate }: LoanApplicationProps) {
                             }}
                           />
                           <p className="text-xs text-muted-foreground">
-                            {language === 'mn' ? 'Хамгийн бага' : language === 'ru' ? 'Минимум' : 'Minimum'}: {selectedProduct.minAmount.toLocaleString()} ₮ |
-                            {' '}{language === 'mn' ? 'Хамгийн их' : language === 'ru' ? 'Максимум' : 'Maximum'}: {selectedProduct.maxAmount.toLocaleString()} ₮
+                            {language === 'mn' ? 'Хамгийн бага' : language === 'ru' ? 'Минимум' : 'Minimum'}: {selectedProduct.terms.minAmount.toLocaleString()} ₮ | 
+                            {' '}{language === 'mn' ? 'Хамгийн их' : language === 'ru' ? 'Максимум' : 'Maximum'}: {selectedProduct.terms.maxAmount.toLocaleString()} ₮
                           </p>
                         </div>
                         <div className="grid gap-2">
                           <Label>
-                            {selectedProduct.category === 'trust'
+                            {selectedProduct.id === 'trust-services'
                               ? (language === 'mn' ? 'Итгэлцлийн хугацаа' : language === 'ru' ? 'Срок траста' : 'Trust Term')
                               : t('calc_loan_term')}
                           </Label>
-                          {selectedProduct.minTerm === selectedProduct.maxTerm ? (
+                          {selectedProduct.terms.minTerm === selectedProduct.terms.maxTerm ? (
                             <Input
                               type="text"
                               className="h-12"
-                              value={`${selectedProduct.minTerm} ${t('form_months')}`}
+                              value={`${selectedProduct.terms.minTerm} ${t('form_months')}`}
                               disabled
                             />
                           ) : (
@@ -424,9 +337,9 @@ export function LoanApplication({ onNavigate }: LoanApplicationProps) {
                               </SelectTrigger>
                               <SelectContent>
                                 {Array.from(
-                                  { length: (selectedProduct.maxTerm - selectedProduct.minTerm) / 6 + 1 },
-                                  (_, i) => selectedProduct.minTerm + i * 6
-                                ).filter(month => month <= selectedProduct.maxTerm).map(month => (
+                                  { length: (selectedProduct.terms.maxTerm - selectedProduct.terms.minTerm) / 6 + 1 },
+                                  (_, i) => selectedProduct.terms.minTerm + i * 6
+                                ).filter(month => month <= selectedProduct.terms.maxTerm).map(month => (
                                   <SelectItem key={month} value={month.toString()}>
                                     {month} {t('form_months')}
                                   </SelectItem>
@@ -476,7 +389,7 @@ export function LoanApplication({ onNavigate }: LoanApplicationProps) {
                       </div>
                     </div>
                     
-                    {selectedProduct?.category !== 'trust' && (
+                    {selectedProduct?.formConfig.requiresCoBorrower && (
                       <>
                         <div className="flex items-center space-x-2 pt-4 border-t border-border">
                           <Checkbox 
@@ -535,8 +448,8 @@ export function LoanApplication({ onNavigate }: LoanApplicationProps) {
                   </div>
                 )}
 
-                {/* Step 4: Vehicle (only for personal/car loans) */}
-                {currentStepKey === 'vehicle' && selectedProduct?.category === 'personal' && (
+                {/* Step 4: Vehicle (only for car loans) */}
+                {currentStepKey === 'vehicle' && selectedProduct?.formConfig.requiresVehicle && (
                   <div className="space-y-4">
                     <p className="text-sm text-muted-foreground mb-2">{t('apply_vehicle_details')}</p>
                     <div className="grid gap-2">
@@ -553,10 +466,12 @@ export function LoanApplication({ onNavigate }: LoanApplicationProps) {
                         <Input type="number" className="h-12" value={formData.carPrice} onChange={(e) => updateFormData('carPrice', e.target.value)} />
                       </div>
                     </div>
-                    <div className="grid gap-2">
-                      <Label>{t('form_down_payment')}</Label>
-                      <Input type="number" className="h-12" value={formData.carDownPayment} onChange={(e) => updateFormData('carDownPayment', e.target.value)} />
-                    </div>
+                    {selectedProduct.terms.downPayment && (
+                      <div className="grid gap-2">
+                        <Label>{t('form_down_payment')} ({selectedProduct.terms.downPayment}% {language === 'mn' ? 'шаардлагатай' : 'required'})</Label>
+                        <Input type="number" className="h-12" value={formData.carDownPayment} onChange={(e) => updateFormData('carDownPayment', e.target.value)} />
+                      </div>
+                    )}
                   </div>
                 )}
 
@@ -564,28 +479,22 @@ export function LoanApplication({ onNavigate }: LoanApplicationProps) {
                 {currentStepKey === 'documents' && (
                   <div className="space-y-6">
                     <p className="text-sm text-muted-foreground">{t('apply_documents')}</p>
-
-                    {selectedProduct?.documents && Array.isArray(selectedProduct.documents) ? (
-                      selectedProduct.documents.map((doc: any, idx: number) => (
-                        <div key={idx} className="flex items-center justify-between p-4 border border-dashed border-border rounded-lg hover:bg-accent/5 transition-colors">
-                          <div className="flex items-center gap-3">
-                            <FileText className="w-8 h-8 text-muted-foreground" />
-                            <div>
-                              <p className="font-medium text-foreground">{typeof doc === 'string' ? doc : doc.name || 'Document'}</p>
-                              <p className="text-xs text-muted-foreground">{t('form_file_hint')}</p>
-                            </div>
+                    
+                    {selectedProduct?.requirements.documents.map((doc, idx) => (
+                      <div key={idx} className="flex items-center justify-between p-4 border border-dashed border-border rounded-lg hover:bg-accent/5 transition-colors">
+                        <div className="flex items-center gap-3">
+                          <FileText className="w-8 h-8 text-muted-foreground" />
+                          <div>
+                            <p className="font-medium text-foreground">{doc[language as keyof LocalizedString]}</p>
+                            <p className="text-xs text-muted-foreground">{t('form_file_hint')}</p>
                           </div>
-                          <Button variant="outline" size="sm">
-                            <Upload className="w-4 h-4 mr-2" />
-                            {t('form_upload')}
-                          </Button>
                         </div>
-                      ))
-                    ) : (
-                      <div className="text-sm text-muted-foreground">
-                        {language === 'mn' ? 'Баримт бичиг шаардлагагүй' : 'No documents required'}
+                        <Button variant="outline" size="sm">
+                          <Upload className="w-4 h-4 mr-2" />
+                          {t('form_upload')}
+                        </Button>
                       </div>
-                    )}
+                    ))}
                   </div>
                 )}
 
@@ -633,8 +542,8 @@ export function LoanApplication({ onNavigate }: LoanApplicationProps) {
                     </div>
 
                     <div className="flex items-start space-x-3">
-                      <Checkbox
-                        id="terms"
+                      <Checkbox 
+                        id="terms" 
                         checked={agreedToTerms}
                         onCheckedChange={(c) => setAgreedToTerms(c as boolean)}
                       />
@@ -642,12 +551,6 @@ export function LoanApplication({ onNavigate }: LoanApplicationProps) {
                         {t('form_agree_1')} {t('footer_terms')} {t('form_agree_2')} {t('reports_disclosure')}{t('form_agree_3')}
                       </Label>
                     </div>
-
-                    {submitError && (
-                      <div className="p-4 bg-red-50 border border-red-200 rounded-lg text-red-700 text-sm">
-                        {submitError}
-                      </div>
-                    )}
                   </div>
                 )}
 
@@ -678,19 +581,11 @@ export function LoanApplication({ onNavigate }: LoanApplicationProps) {
                   ) : (
                     <Button
                       onClick={handleSubmit}
-                      disabled={!agreedToTerms || submitting}
+                      disabled={!agreedToTerms}
                       className="bg-[#00B894] hover:bg-[#00B894]/90 h-12 px-8 text-white disabled:bg-gray-300 disabled:hover:bg-gray-300"
                     >
-                      {submitting ? (
-                        <>
-                          {language === 'mn' ? 'Илгээж байна...' : language === 'ru' ? 'Отправка...' : 'Submitting...'}
-                        </>
-                      ) : (
-                        <>
-                          {t('submit_button')}
-                          <CheckCircle2 className="ml-2 h-4 w-4" />
-                        </>
-                      )}
+                      {t('submit_button')}
+                      <CheckCircle2 className="ml-2 h-4 w-4" />
                     </Button>
                   )}
                 </div>

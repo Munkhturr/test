@@ -1,0 +1,15 @@
+# robots.txt for Enkh Finance NBFI
+# Allow all search engines to crawl the site
+
+User-agent: *
+Allow: /
+
+# Disallow admin/private areas if any exist
+Disallow: /admin/
+Disallow: /api/
+
+# Sitemap location
+Sitemap: https://www.enkhfinance.mn/sitemap.xml
+
+# Crawl-delay (optional, for slower crawling if needed)
+# Crawl-delay: 10

@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+
+  <!-- Home Page -->
+  <url>
+    <loc>https://www.enkhfinance.mn/</loc>
+    <lastmod>2024-12-23</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="mn" href="https://www.enkhfinance.mn/?lang=mn"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.enkhfinance.mn/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.enkhfinance.mn/?lang=ru"/>
+  </url>
+
+  <!-- About Page -->
+  <url>
+    <loc>https://www.enkhfinance.mn/#/about</loc>
+    <lastmod>2024-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Company Structure -->
+  <url>
+    <loc>https://www.enkhfinance.mn/#/company-structure</loc>
+    <lastmod>2024-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- Loan Products -->
+  <url>
+    <loc>https://www.enkhfinance.mn/#/products</loc>
+    <lastmod>2024-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- Car Loan -->
+  <url>
+    <loc>https://www.enkhfinance.mn/#/car-loan</loc>
+    <lastmod>2024-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Express Loan -->
+  <url>
+    <loc>https://www.enkhfinance.mn/#/express-loan</loc>
+    <lastmod>2024-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Consumer Loan -->
+  <url>
+    <loc>https://www.enkhfinance.mn/#/consumer-loan</loc>
+    <lastmod>2024-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Business Loan -->
+  <url>
+    <loc>https://www.enkhfinance.mn/#/business-loan</loc>
+    <lastmod>2024-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Trust Services -->
+  <url>
+    <loc>https://www.enkhfinance.mn/#/trust-services</loc>
+    <lastmod>2024-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Loan Calculator -->
+  <url>
+    <loc>https://www.enkhfinance.mn/#/calculator</loc>
+    <lastmod>2024-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- Loan Application -->
+  <url>
+    <loc>https://www.enkhfinance.mn/#/application</loc>
+    <lastmod>2024-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- News List -->
+  <url>
+    <loc>https://www.enkhfinance.mn/#/news</loc>
+    <lastmod>2024-12-23</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Contact Page -->
+  <url>
+    <loc>https://www.enkhfinance.mn/#/contact</loc>
+    <lastmod>2024-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- FAQ Page -->
+  <url>
+    <loc>https://www.enkhfinance.mn/#/faq</loc>
+    <lastmod>2024-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <!-- Reports Page -->
+  <url>
+    <loc>https://www.enkhfinance.mn/#/reports</loc>
+    <lastmod>2024-12-23</lastmod>
+    <changefreq>quarterly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+</urlset>

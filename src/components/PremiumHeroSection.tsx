@@ -99,7 +99,7 @@ export function PremiumHeroSection({
                 <LogoSymbol variant="symbol" />
               </div>
               <span className="text-sm tracking-wide text-primary/80 uppercase font-semibold">
-                ENKH FINANCE
+                БАНК БУС САНХҮҮГИЙН БАЙГУУЛЛАГА
               </span>
             </div>
 
