@@ -8,6 +8,7 @@ import CTASection from '../../products/detail/CTASection';
 import ExpressLoanCalculator from '../../calculators/ExpressLoanCalculator';
 import { useLanguage } from '../../../contexts/LanguageContext';
 import { useEffect } from 'react';
+import { SEO } from '../../SEO';
 
 interface PageProps {
   onNavigate: (page: any) => void;
@@ -23,7 +24,13 @@ export function BusinessLoanPage({ onNavigate }: PageProps) {
 
   return (
     <div className="min-h-screen bg-background animate-in fade-in duration-500">
-      <ProductHero 
+      <SEO
+        title="Бизнесийн зээл"
+        description="Энх Файнанс ББСБ бизнесийн зээл - Жижиг дунд бизнес эрхлэгчдэд зориулсан зээл. Эргэлтийн хөрөнгө, тоног төхөөрөмж, өргөтгөлийн зээл."
+        keywords="бизнесийн зээл, business loan Mongolia, ЖДҮ зээл, Энх Файнанс бизнес, ББСБ бизнес зээл, SME loan"
+        url="https://www.enkhfinance.mn/business-loan"
+      />
+      <ProductHero
         product={product}
         language={locale}
       />

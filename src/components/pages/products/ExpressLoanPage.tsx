@@ -8,6 +8,7 @@ import CTASection from '../../products/detail/CTASection';
 import ExpressLoanCalculator from '../../calculators/ExpressLoanCalculator';
 import { useLanguage } from '../../../contexts/LanguageContext';
 import { useEffect } from 'react';
+import { SEO } from '../../SEO';
 
 interface PageProps {
   onNavigate: (page: any) => void;
@@ -23,7 +24,13 @@ export function ExpressLoanPage({ onNavigate }: PageProps) {
 
   return (
     <div className="min-h-screen bg-background animate-in fade-in duration-500">
-      <ProductHero 
+      <SEO
+        title="Шуурхай зээл"
+        description="Энх Файнанс ББСБ шуурхай зээл - Санхүүгийн гэнэтийн хэрэгцээнд зориулсан хурдан зээл. Хүү 2.5%-4%, хугацаа 6 сар хүртэл, барьцаатай."
+        keywords="шуурхай зээл, express loan Mongolia, хурдан зээл, Энх Файнанс шуурхай, ББСБ зээл, quick loan"
+        url="https://www.enkhfinance.mn/express-loan"
+      />
+      <ProductHero
         product={product}
         language={locale}
       />

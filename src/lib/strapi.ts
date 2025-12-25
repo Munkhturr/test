@@ -3,7 +3,7 @@
  * Base URL and fetch utilities for Enkh Finance backend
  */
 
-const API_URL = import.meta.env.VITE_STRAPI_URL || 'http://localhost:1338';
+const API_URL = import.meta.env.VITE_STRAPI_URL || 'https://enkh-finance-backend-production.up.railway.app';
 const API_BASE = `${API_URL}/api`;
 
 interface StrapiResponse<T> {

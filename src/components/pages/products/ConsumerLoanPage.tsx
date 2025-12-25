@@ -8,6 +8,7 @@ import CTASection from '../../products/detail/CTASection';
 import ExpressLoanCalculator from '../../calculators/ExpressLoanCalculator';
 import { useLanguage } from '../../../contexts/LanguageContext';
 import { useEffect } from 'react';
+import { SEO } from '../../SEO';
 
 interface PageProps {
   onNavigate: (page: any) => void;
@@ -23,7 +24,13 @@ export function ConsumerLoanPage({ onNavigate }: PageProps) {
 
   return (
     <div className="min-h-screen bg-background animate-in fade-in duration-500">
-      <ProductHero 
+      <SEO
+        title="Хэрэглээний зээл"
+        description="Энх Файнанс ББСБ хэрэглээний зээл - Хувийн хэрэгцээнд зориулсан зээл. Гэр ахуйн бараа, аялал, сургалт, эмчилгээний зардал."
+        keywords="хэрэглээний зээл, consumer loan Mongolia, хувийн зээл, Энх Файнанс хэрэглээ, ББСБ хэрэглээ, personal loan"
+        url="https://www.enkhfinance.mn/consumer-loan"
+      />
+      <ProductHero
         product={product}
         language={locale}
       />

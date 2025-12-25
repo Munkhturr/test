@@ -12,6 +12,7 @@ import { LoanDetail } from '../LoanDetailModal';
 import { motion } from 'motion/react';
 import { useLanguage } from '../../contexts/LanguageContext';
 import { newsData } from '../../data/news';
+import { SEO } from '../SEO';
 import enkhFinanceSymbol from "../../assets/a8113a6a7713ca0607f95b1879f21df9fcab979c.png";
 
 type Page = 'home' | 'about' | 'products' | 'calculator' | 'application' | 'contact' | 'faq' | 'reports' | 'car-loan' | 'express-loan' | 'trust-services' | 'news' | 'news-detail' | 'company-structure' | 'board' | 'governance' | 'regulatory';
@@ -97,6 +98,12 @@ export function Home({ onNavigate }: HomeProps) {
 
   return (
     <div>
+      <SEO
+        title="Нүүр хуудас"
+        description="Энх Файнанс ББСБ - Монголын тэргүүлэгч банк бус санхүүгийн байгууллага. Автомашины зээл 2.9%-4%, шуурхай зээл, бизнесийн зээл, хэрэглээний зээл, итгэлцлийн үйлчилгээ. Хурдан шуурхай, найдвартай."
+        keywords="Энх Файнанс, Enkh Finance, ББСБ, NBFI, зээл, автомашины зээл, шуурхай зээл, бизнесийн зээл, итгэлцэл, Mongolia loan, car loan Mongolia"
+        url="https://www.enkhfinance.mn"
+      />
       {/* Premium Hero Section */}
       <PremiumHeroSection onNavigate={onNavigate} />
 

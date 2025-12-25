@@ -8,6 +8,7 @@ import CTASection from '../../products/detail/CTASection';
 import CarLoanCalculator from '../../calculators/CarLoanCalculator';
 import { useLanguage } from '../../../contexts/LanguageContext';
 import { useEffect } from 'react';
+import { SEO } from '../../SEO';
 
 interface PageProps {
   onNavigate: (page: any) => void;
@@ -23,7 +24,13 @@ export function CarLoanPage({ onNavigate }: PageProps) {
 
   return (
     <div className="min-h-screen bg-background animate-in fade-in duration-500">
-      <ProductHero 
+      <SEO
+        title="Автомашины зээл"
+        description="Энх Файнанс ББСБ автомашины зээл - Гаальтай болон дугаартай автомашин авах зээл. Хүү 2.9%-4%, хугацаа 12-36 сар, автомашины үнийн 60% хүртэл."
+        keywords="автомашины зээл, машины зээл, car loan Mongolia, Энх Файнанс автомашин, авто зээл, ББСБ автомашин"
+        url="https://www.enkhfinance.mn/car-loan"
+      />
+      <ProductHero
         product={product}
         language={locale}
       />

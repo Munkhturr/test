@@ -10,6 +10,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '../ui/select';
+import { SEO } from '../SEO';
 
 export function LoanCalculator() {
   const [loanAmount, setLoanAmount] = useState('10000000');
@@ -62,6 +63,12 @@ export function LoanCalculator() {
 
   return (
     <div>
+      <SEO
+        title="Зээлийн тооцоолуур"
+        description="Энх Файнанс ББСБ зээлийн тооцоолуур - Сарын төлбөр, нийт хүү, эргэн төлөлтийг урьдчилан тооцоол. Автомашины зээл, шуурхай зээлийн тооцоо."
+        keywords="зээлийн тооцоолуур, loan calculator Mongolia, сарын төлбөр тооцоо, Энх Файнанс тооцоолуур, ББСБ калькулятор"
+        url="https://www.enkhfinance.mn/calculator"
+      />
       {/* Page Header */}
       <section className="bg-gradient-to-br from-accent/50 to-background py-16">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">

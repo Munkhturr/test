@@ -3,12 +3,19 @@ import { Button } from '../ui/button';
 import { ImageWithFallback } from '../figma/ImageWithFallback';
 import { useLanguage } from '../../contexts/LanguageContext';
 import { aboutData } from '../../data/aboutData';
+import { SEO } from '../SEO';
 
 export function About() {
   const { t, locale } = useLanguage();
 
   return (
     <div>
+      <SEO
+        title="Бидний тухай"
+        description="Энх Файнанс ББСБ - 2015 оноос хойш үйл ажиллагаа явуулж буй банк бус санхүүгийн байгууллага. СЗХ-ны тусгай зөвшөөрөлтэй. Алсын хараа, эрхэм зорилго, үнэт зүйлс."
+        keywords="Энх Файнанс бидний тухай, ББСБ танилцуулга, банк бус санхүү Монгол, Enkh Finance about, NBFI Mongolia"
+        url="https://www.enkhfinance.mn/about"
+      />
       {/* Page Header with Background Image */}
       <section className="relative py-24 lg:py-32 overflow-hidden">
         {/* Background Image */}

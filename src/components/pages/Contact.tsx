@@ -7,6 +7,7 @@ import { Textarea } from '../ui/textarea';
 import { ImageWithFallback } from '../figma/ImageWithFallback';
 import { useLanguage } from '../../contexts/LanguageContext';
 import { contactData } from '../../data/contactData';
+import { SEO } from '../SEO';
 
 export function Contact() {
   const { t, locale } = useLanguage();
@@ -33,6 +34,12 @@ export function Contact() {
 
   return (
     <div>
+      <SEO
+        title="Холбоо барих"
+        description="Энх Файнанс ББСБ холбоо барих - Утас: 7000-1234, Имэйл: info@enkhfinance.mn. Улаанбаатар хот, салбаруудын хаяг, ажлын цаг."
+        keywords="Энх Файнанс холбоо барих, ББСБ хаяг, Enkh Finance contact, банк бус санхүү утас, зээлийн зөвлөгөө"
+        url="https://www.enkhfinance.mn/contact"
+      />
       {/* Page Header */}
       <section className="bg-gradient-to-br from-accent to-white py-16">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">

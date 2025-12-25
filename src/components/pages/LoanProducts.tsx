@@ -4,6 +4,7 @@ import { Button } from '../ui/button';
 import { LoanCard } from '../LoanCard';
 import { ImageWithFallback } from '../figma/ImageWithFallback';
 import { LoanDetail } from '../LoanDetailModal';
+import { SEO } from '../SEO';
 
 type Page = 'home' | 'about' | 'products' | 'calculator' | 'application' | 'contact' | 'faq' | 'reports' | 'languages' | 'news-detail' | 'car-loan' | 'consumer-loan' | 'business-loan' | 'trust-services';
 
@@ -112,6 +113,12 @@ export function LoanProducts({ onNavigate }: LoanProductsProps) {
 
   return (
     <div>
+      <SEO
+        title="Бүтээгдэхүүн үйлчилгээ"
+        description="Энх Файнанс ББСБ бүтээгдэхүүн үйлчилгээ - Автомашины зээл, хэрэглээний зээл, бизнесийн зээл, итгэлцлийн үйлчилгээ. Таны хэрэгцээнд тохирсон зээл."
+        keywords="ББСБ бүтээгдэхүүн, Энх Файнанс үйлчилгээ, зээлийн төрөл, loan products Mongolia, санхүүгийн үйлчилгээ"
+        url="https://www.enkhfinance.mn/products"
+      />
       {/* Page Header */}
       <section className="bg-gradient-to-br from-accent to-background py-16">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">

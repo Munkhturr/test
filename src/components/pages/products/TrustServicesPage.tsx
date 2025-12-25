@@ -8,6 +8,7 @@ import CTASection from '../../products/detail/CTASection';
 import TrustServicesQuote from '../../calculators/TrustServicesQuote';
 import { useLanguage } from '../../../contexts/LanguageContext';
 import { useEffect } from 'react';
+import { SEO } from '../../SEO';
 
 interface PageProps {
   onNavigate: (page: any) => void;
@@ -23,7 +24,13 @@ export function TrustServicesPage({ onNavigate }: PageProps) {
 
   return (
     <div className="min-h-screen bg-background animate-in fade-in duration-500">
-      <ProductHero 
+      <SEO
+        title="Итгэлцлийн үйлчилгээ"
+        description="Энх Файнанс ББСБ итгэлцлийн үйлчилгээ - Найдвартай хөрөнгө оруулалт, өндөр өгөөж. Хугацаа 12-24 сар, 500 сая хүртэл."
+        keywords="итгэлцэл, trust services Mongolia, хөрөнгө оруулалт, Энх Файнанс итгэлцэл, ББСБ итгэлцэл, investment Mongolia"
+        url="https://www.enkhfinance.mn/trust-services"
+      />
+      <ProductHero
         product={product}
         language={locale}
       />
