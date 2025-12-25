@@ -11,7 +11,7 @@ interface SEOProps {
 }
 
 const BASE_URL = 'https://www.enkhfinance.mn';
-const DEFAULT_IMAGE = `${BASE_URL}/og-image.png`;
+const DEFAULT_IMAGE = `${BASE_URL}/og.jpeg`;
 const SITE_NAME = 'Энх Файнанс ББСБ';
 
 export function SEO({
