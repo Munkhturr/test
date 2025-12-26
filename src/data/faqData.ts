@@ -103,7 +103,7 @@ export const faqData: {
       en: "If you didn't find the answer you were looking for, please contact our support team. We will be happy to help you.",
       ru: "Если вы не нашли искомый ответ, пожалуйста, свяжитесь с нашей службой поддержки. Мы будем рады помочь вам."
     },
-    callButton: { mn: "+976 7000-1234 руу залгах", en: "Call +976 7000-1234", ru: "Позвонить +976 7000-1234" },
-    emailButton: { mn: "info@bbsb.mn руу бичих", en: "Email info@bbsb.mn", ru: "Написать на info@bbsb.mn" }
+    callButton: { mn: "+976 90067979 руу залгах", en: "Call +976 90067979", ru: "Позвонить +976 90067979" },
+    emailButton: { mn: "enkhfinance@gmail.com руу бичих", en: "Email enkhfinance@gmail.com", ru: "Написать на enkhfinance@gmail.com" }
   }
 };

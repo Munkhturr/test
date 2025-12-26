@@ -36,7 +36,7 @@ export function Contact() {
     <div>
       <SEO
         title="Холбоо барих"
-        description="Энх Файнанс ББСБ холбоо барих - Утас: 7000-1234, Имэйл: info@enkhfinance.mn. Улаанбаатар хот, салбаруудын хаяг, ажлын цаг."
+        description="Энх Файнанс ББСБ холбоо барих - Утас: 90067979, Имэйл: enkhfinance@gmail.com. Улаанбаатар хот, Хан-Уул дүүрэг, Вега сити хотхон. Ажлын цаг: Даваа-Баасан 09:00-18:00"
         keywords="Энх Файнанс холбоо барих, ББСБ хаяг, Enkh Finance contact, банк бус санхүү утас, зээлийн зөвлөгөө"
         url="https://www.enkhfinance.mn/contact"
       />
@@ -62,8 +62,7 @@ export function Contact() {
               </div>
               <h3 className="text-foreground mb-2">{contactData.cards.phone[locale]}</h3>
               <div className="text-muted-foreground">
-                <p>+976 7000-1234</p>
-                <p>+976 7000-5678</p>
+                <p>{contactData.phone}</p>
               </div>
             </div>
 
@@ -73,8 +72,7 @@ export function Contact() {
               </div>
               <h3 className="text-foreground mb-2">{contactData.cards.email[locale]}</h3>
               <div className="text-muted-foreground">
-                <p>info@bbsb.mn</p>
-                <p>support@bbsb.mn</p>
+                <p>{contactData.email}</p>
               </div>
             </div>
 
@@ -85,7 +83,7 @@ export function Contact() {
               <h3 className="text-foreground mb-2">{contactData.cards.hours[locale]}</h3>
               <div className="text-muted-foreground">
                 <p>{contactData.cards.days[locale]}</p>
-                <p>09:00 - 18:00</p>
+                <p>{contactData.workingHours}</p>
               </div>
             </div>
           </div>

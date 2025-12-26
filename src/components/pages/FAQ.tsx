@@ -69,12 +69,12 @@ export function FAQ() {
               {faqData.cta.description[locale]}
             </p>
             <div className="flex flex-wrap gap-4 justify-center">
-              <a href="tel:+97670001234">
+              <a href="tel:+97690067979">
                 <Button size="lg" className="bg-primary hover:bg-primary/90">
                   {faqData.cta.callButton[locale]}
                 </Button>
               </a>
-              <a href="mailto:info@bbsb.mn">
+              <a href="mailto:enkhfinance@gmail.com">
                 <Button size="lg" variant="outline">
                   {faqData.cta.emailButton[locale]}
                 </Button>

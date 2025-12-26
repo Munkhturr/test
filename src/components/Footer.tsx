@@ -1,6 +1,7 @@
 import { Facebook, Instagram, Twitter, Linkedin, Youtube } from 'lucide-react';
 import LogoSymbol from '../imports/LogoSymbol';
 import { useLanguage } from '../contexts/LanguageContext';
+import { contactData } from '../data/contactData';
 
 type Page = 'home' | 'about' | 'products' | 'calculator' | 'application' | 'contact' | 'faq' | 'reports';
 
@@ -101,13 +102,13 @@ export function Footer({ onNavigate }: FooterProps) {
                 </button>
               </li>
               <li>
-                <a href="tel:+97670001234" className="text-sm text-white/80 hover:text-white transition-colors">
-                  +976 7000-1234
+                <a href={`tel:${contactData.phone.replace(/\s/g, '')}`} className="text-sm text-white/80 hover:text-white transition-colors">
+                  {contactData.phone}
                 </a>
               </li>
               <li>
-                <a href="mailto:info@alliance.mn" className="text-sm text-white/80 hover:text-white transition-colors">
-                  info@alliance.mn
+                <a href={`mailto:${contactData.email}`} className="text-sm text-white/80 hover:text-white transition-colors">
+                  {contactData.email}
                 </a>
               </li>
             </ul>
