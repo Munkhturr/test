@@ -190,10 +190,13 @@ export function About() {
                 <Button
                   variant="outline"
                   className="w-full"
-                  disabled={loading || !licenseDoc}
+                  disabled={loading}
                   onClick={() => {
                     if (licenseDoc?.file?.url) {
                       window.open(getFileUrl(licenseDoc.file.url), '_blank');
+                    } else {
+                      // Fallback - navigate to reports page where documents are listed
+                      window.location.href = '/reports';
                     }
                   }}
                 >
@@ -231,7 +234,11 @@ export function About() {
                     <p className="text-foreground">{aboutData.legal.authority.phone.value}</p>
                   </div>
                 </div>
-                <Button variant="outline" className="w-full">
+                <Button
+                  variant="outline"
+                  className="w-full"
+                  onClick={() => window.open('https://www.frc.mn', '_blank')}
+                >
                   {aboutData.legal.authority.button[locale]}
                 </Button>
               </div>
