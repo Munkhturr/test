@@ -32,7 +32,7 @@ export const contactData = {
       address: { mn: 'Монгол улс, Улаанбаатар хот, Хан-Уул дүүрэг 15-р хороо, Вега сити хотхон 201-р байр 202 тоот', en: 'Mongolia, Ulaanbaatar, Khan-Uul District, 15th Khoroo, Vega City Complex, Building 201, Unit 202', ru: 'Монголия, Улан-Батор, Район Хан-Уул, 15-й хороо, Комплекс Вега Сити, Здание 201, офис 202' },
       phone: '90067979',
       hours: { mn: 'Даваа-Баасан: 09:00-18:00', en: 'Mon-Fri: 09:00-18:00', ru: 'Пн-Пт: 09:00-18:00' },
-      image: '/contact-image.png.avif'
+      image: '/contact-image.jpeg'
     }
   ]
 };

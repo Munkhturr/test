@@ -15,7 +15,7 @@ export function About() {
   useEffect(() => {
     async function fetchLicense() {
       try {
-        const doc = await getLicenseDocument(locale);
+        const doc = await getLicenseDocument();
         setLicenseDoc(doc);
       } catch (error) {
         console.error('Failed to fetch license document:', error);

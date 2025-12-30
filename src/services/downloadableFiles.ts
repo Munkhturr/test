@@ -46,10 +46,9 @@ interface GetDownloadableFilesParams {
 export async function getDownloadableFiles(
   params: GetDownloadableFilesParams = {}
 ): Promise<StrapiResponse<DownloadableFile[]>> {
-  const { locale = 'mn', category, slug } = params;
+  const { category, slug } = params;
 
   const query = buildQueryString({
-    locale,
     ...(category && { 'filters[category][$eq]': category }),
     ...(slug && { 'filters[slug][$eq]': slug }),
     'populate': 'file',
@@ -62,11 +61,9 @@ export async function getDownloadableFiles(
  * Get single downloadable file by slug
  */
 export async function getDownloadableFileBySlug(
-  slug: string,
-  locale: string = 'mn'
+  slug: string
 ): Promise<DownloadableFile | null> {
   const query = buildQueryString({
-    locale,
     'filters[slug][$eq]': slug,
     'populate': 'file',
   });
@@ -81,8 +78,6 @@ export async function getDownloadableFileBySlug(
 /**
  * Get license document specifically
  */
-export async function getLicenseDocument(
-  locale: string = 'mn'
-): Promise<DownloadableFile | null> {
-  return getDownloadableFileBySlug('license', locale);
+export async function getLicenseDocument(): Promise<DownloadableFile | null> {
+  return getDownloadableFileBySlug('license');
 }
