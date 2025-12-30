@@ -51,9 +51,9 @@ export function LoanCard({
   const amountLabel = isTrustService ? t('trust_amount') : t('calc_loan_amount');
 
   return (
-    <div className="bg-card rounded-xl border border-border overflow-hidden hover:shadow-lg transition-shadow">
+    <div className="bg-card rounded-xl border border-border overflow-hidden hover:shadow-lg transition-shadow flex flex-col h-full">
       {/* Image Header */}
-      <div className="relative h-48 overflow-hidden">
+      <div className="relative h-48 overflow-hidden flex-shrink-0">
         <ImageWithFallback
           src={loanImage}
           alt={title}
@@ -65,10 +65,10 @@ export function LoanCard({
         </div>
       </div>
 
-      <div className="p-6">
+      <div className="p-6 flex flex-col flex-grow">
         <p className="text-muted-foreground mb-4 text-sm line-clamp-2">{description}</p>
 
-        <div className="space-y-3 mb-4">
+        <div className="space-y-3 mb-4 flex-grow">
           <div className="flex justify-between items-center py-2 border-b border-border">
             <span className="text-muted-foreground text-sm">{interestRateLabel}</span>
             <span className="text-primary font-medium">{interestRate}</span>
@@ -87,7 +87,7 @@ export function LoanCard({
           null
         )}
 
-        <div className="mt-4">
+        <div className="mt-auto">
           {(onViewDetails || onApply) && (
             <Button
               onClick={onViewDetails}

@@ -98,7 +98,7 @@ export function PremiumHeroSection({
               <div className="w-8 h-8 flex items-center justify-center text-primary">
                 <LogoSymbol variant="symbol" />
               </div>
-              <span className="text-sm tracking-wide text-primary/80 uppercase font-semibold">
+              <span className="text-sm tracking-wide text-primary/80 uppercase font-black" style={{ fontFamily: 'var(--font-heading)' }}>
                 БАНК БУС САНХҮҮГИЙН БАЙГУУЛЛАГА
               </span>
             </div>

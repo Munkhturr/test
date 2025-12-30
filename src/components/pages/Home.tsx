@@ -172,7 +172,7 @@ export function Home({ onNavigate }: HomeProps) {
             </p>
           </motion.div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
             {homeLoans.map((loan) => {
               const targetPage: Page = loan.id === '1' ? 'car-loan' : loan.id === '2' ? 'express-loan' : loan.id === '3' ? 'trust-services' : 'products';
               return (

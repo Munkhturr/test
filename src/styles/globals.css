@@ -1,4 +1,8 @@
 @import './typography.css';
+
+/* Google Fonts Import - Cyrillic Support */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;600;700;800;900&family=Inter:wght@300;400;500;600;700;800;900&display=swap&subset=cyrillic,cyrillic-ext,latin');
+
 @custom-variant dark (&:is(.dark *));
 
 /**
@@ -179,14 +183,22 @@
     min-height: 100vh;
   }
 
-  /* Typography Defaults - Handled by typography.css */
-  body, p, input, button {
-    font-family: 'Inter', 'Roboto', sans-serif;
+  /* Typography Defaults - Noto Serif for elegant look */
+  body, p, input, button, a, span, div, li {
+    font-family: 'Noto Serif', 'PT Serif', 'Georgia', serif;
   }
-}
 
-/* Global Utility Classes for Spacing System */
-@layer utilities {
+  /* Body text uses lighter weight for readability */
+  body, p, span, div, li {
+    font-weight: 400;
+  }
+
+  /* Buttons and inputs use medium weight */
+  button, input {
+    font-weight: 500;
+  }
+
+  /* Global Utility Classes for Spacing System */
   .spacing-label-input {
     @apply mb-2; /* 8px */
   }

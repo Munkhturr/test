@@ -1,12 +1,30 @@
-import { Target, Eye, Award, FileText, Download } from 'lucide-react';
+import { useState, useEffect } from 'react';
+import { Target, Eye, Award, FileText, Download, Loader2 } from 'lucide-react';
 import { Button } from '../ui/button';
 import { ImageWithFallback } from '../figma/ImageWithFallback';
 import { useLanguage } from '../../contexts/LanguageContext';
 import { aboutData } from '../../data/aboutData';
 import { SEO } from '../SEO';
+import { getLicenseDocument, getFileUrl, type DownloadableFile } from '../../services/downloadableFiles';
 
 export function About() {
   const { t, locale } = useLanguage();
+  const [licenseDoc, setLicenseDoc] = useState<DownloadableFile | null>(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    async function fetchLicense() {
+      try {
+        const doc = await getLicenseDocument(locale);
+        setLicenseDoc(doc);
+      } catch (error) {
+        console.error('Failed to fetch license document:', error);
+      } finally {
+        setLoading(false);
+      }
+    }
+    fetchLicense();
+  }, [locale]);
 
   return (
     <div>
@@ -169,8 +187,21 @@ export function About() {
                     <span className="text-foreground">{aboutData.legal.license.validity.value[locale]}</span>
                   </div>
                 </div>
-                <Button variant="outline" className="w-full">
-                  <Download className="mr-2 h-4 w-4" />
+                <Button
+                  variant="outline"
+                  className="w-full"
+                  disabled={loading || !licenseDoc}
+                  onClick={() => {
+                    if (licenseDoc?.file?.url) {
+                      window.open(getFileUrl(licenseDoc.file.url), '_blank');
+                    }
+                  }}
+                >
+                  {loading ? (
+                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                  ) : (
+                    <Download className="mr-2 h-4 w-4" />
+                  )}
                   {aboutData.legal.license.button[locale]}
                 </Button>
               </div>

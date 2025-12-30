@@ -1,11 +1,12 @@
-/* 
-   Enkh Finance Typography System 
-   Scale: Major Third (1.250) 
+/*
+   Enkh Finance Typography System
+   Professional, Elegant, Trustworthy - Full Cyrillic/Mongolian Support
+   Using Noto Serif for ALL text (headings and body) with weight hierarchy
 */
 
 :root {
-  --font-heading: 'Inter', 'Montserrat', sans-serif;
-  --font-body: 'Inter', 'Roboto', sans-serif;
+  --font-heading: 'Noto Serif', 'PT Serif', 'Georgia', serif;
+  --font-body: 'Noto Serif', 'PT Serif', 'Georgia', serif;
 
   /* Heading Scale */
   --h1-size: 3.5rem;   /* 56px */
