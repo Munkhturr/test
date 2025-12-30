@@ -271,8 +271,8 @@ export function Header({ currentPage, onNavigate }: HeaderProps) {
                         <FileCheck className="h-6 w-6 text-white" />
                       </div>
                       <div className="flex flex-col gap-1">
-                        <span className="font-medium">{t('nav_reports')}</span>
-                        <span className="text-xs text-muted-foreground leading-relaxed">{t('nav_reports_desc')}</span>
+                        <span className="font-medium">Ил тод байдлын тайлан</span>
+                        <span className="text-xs text-muted-foreground leading-relaxed">Тайлагнал, мэдээллийн ил тод байдал</span>
                       </div>
                     </div>
                   </DropdownMenuItem>
