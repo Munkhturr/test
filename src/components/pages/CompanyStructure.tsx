@@ -35,7 +35,7 @@ export default function CompanyStructure({ onNavigate }: CompanyStructureProps) 
     const gradient = colorMap[node.level];
 
     return (
-      <div key={nodeId} className="flex flex-col items-center">
+      <div key={nodeId} className="flex flex-col items-center px-[0px] py-[28px]">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -170,21 +170,21 @@ export default function CompanyStructure({ onNavigate }: CompanyStructureProps) 
       </section>
 
       {/* Description Section */}
-      <section className="py-16 lg:py-24 bg-white">
+      <section className="bg-white pt-[96px] pb-[28px]">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="max-w-4xl mx-auto text-center mb-16"
+            className="max-w-4xl mx-auto text-center"
           >
-            <h2 className="mb-6">{labels.description_title}</h2>
-            <p className="text-lg text-muted-foreground leading-relaxed mb-4">
+            <h2 className="mb-8">{labels.description_title}</h2>
+            <p className="text-lg text-muted-foreground leading-relaxed mb-12">
               {labels.description_text}
             </p>
-            <div className="mt-8 p-6 bg-primary/5 rounded-2xl border border-primary/10">
-              <p className="text-sm text-muted-foreground leading-relaxed italic">
+            <div className="p-8 bg-primary/5 rounded-2xl border border-primary/10">
+              <p className="text-sm text-muted-foreground leading-relaxed">
                 {labels.hierarchy_note}
               </p>
             </div>
@@ -193,7 +193,7 @@ export default function CompanyStructure({ onNavigate }: CompanyStructureProps) 
       </section>
 
       {/* Organizational Chart Section */}
-      <section className="py-16 lg:py-24 bg-gradient-to-b from-white to-gray-50">
+      <section className="bg-gradient-to-b from-white to-gray-50">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-center overflow-x-auto pb-8">
             <div className="min-w-max">

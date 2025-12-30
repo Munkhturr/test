@@ -27,11 +27,12 @@ export interface DownloadableFile {
 
 /**
  * Get full URL for file download
+ * Files are hosted in /public/reports/ folder
  */
-export function getFileUrl(url?: string): string {
-  if (!url) return '';
-  if (url.startsWith('http')) return url;
-  return `${API_URL}${url}`;
+export function getFileUrl(slug?: string, ext?: string): string {
+  if (!slug) return '';
+  // Files are in public/reports/ with slug as filename
+  return `/reports/${slug}${ext || '.pdf'}`;
 }
 
 interface GetDownloadableFilesParams {

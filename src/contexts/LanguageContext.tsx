@@ -1,6 +1,6 @@
-import { createContext, useContext, useState, ReactNode } from 'react';
+import { createContext, useContext, useState, ReactNode } from "react";
 
-export type Locale = 'mn' | 'en' | 'ru';
+export type Locale = "mn" | "en" | "ru";
 
 interface LanguageContextType {
   locale: Locale;
@@ -9,12 +9,14 @@ interface LanguageContextType {
   t: (key: string) => string;
 }
 
-const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
+const LanguageContext = createContext<LanguageContextType | undefined>(
+  undefined,
+);
 
 export function useLanguage() {
   const context = useContext(LanguageContext);
   if (!context) {
-    throw new Error('useLanguage must be used within LanguageProvider');
+    throw new Error("useLanguage must be used within LanguageProvider");
   }
   return context;
 }
@@ -24,19 +26,21 @@ interface LanguageProviderProps {
 }
 
 export function LanguageProvider({ children }: LanguageProviderProps) {
-  const [locale, setLocale] = useState<Locale>('mn');
+  const [locale, setLocale] = useState<Locale>("mn");
 
   const t = (key: string): string => {
     const translation = translations[locale]?.[key];
     // Fallback to English if translation missing, then key
-    if (!translation && locale !== 'en') {
-      return translations['en']?.[key] || key;
+    if (!translation && locale !== "en") {
+      return translations["en"]?.[key] || key;
     }
     return translation || key;
   };
 
   return (
-    <LanguageContext.Provider value={{ locale, language: locale, setLocale, t }}>
+    <LanguageContext.Provider
+      value={{ locale, language: locale, setLocale, t }}
+    >
       {children}
     </LanguageContext.Provider>
   );
@@ -81,7 +85,8 @@ const translations: Record<Locale, Record<string, string>> = {
     cta_submit_loan: "Зээлийн хүсэлт илгээх",
     cta_apply_short: "Зээл хүсэлт",
     cta_questions: "Танд асуулт байна уу?",
-    cta_questions_desc: "Манай мэргэжилтнүүд танд туслахад бэлэн байна. Бидэнтэй холбогдоорой.",
+    cta_questions_desc:
+      "Манай мэргэжилтнүүд танд туслахад бэлэн байна. Бидэнтэй холбогдоорой.",
 
     // Home Page
     home_title: "Нүүр хуудас",
@@ -113,11 +118,14 @@ const translations: Record<Locale, Record<string, string>> = {
     apply_step2: "Алхам 2: Хувийн мэдээлэл",
     apply_coborrower: "Хамтран зээлдэгчийн мэдээлэл",
     apply_step3: "Алхам 3: Ажил эрхлэлтийн мэдээлэл",
-    apply_income_info: "Орлогын мэдээлэл (НДШ лавлагаа эсвэл банкны дансны хуулга-6 сар)",
+    apply_income_info:
+      "Орлогын мэдээлэл (НДШ лавлагаа эсвэл банкны дансны хуулга-6 сар)",
     apply_step4: "Алхам 4: Автомашины мэдээлэл",
-    apply_vehicle_details: "Машины загвар, худалдан авах үнэ, урьдчилгаа мөнгөний хэмжээ",
+    apply_vehicle_details:
+      "Машины загвар, худалдан авах үнэ, урьдчилгаа мөнгөний хэмжээ",
     apply_step5: "Алхам 5: Бусад лавлагаанууд",
-    apply_documents: "emongolia - Зээлийн мэдээллийн сангийн лавлагаа, Оршин суугаа лавлагаа, гэрлэлтийн лавлагаа, эрүүгийн хариуцлага хүлээж байсан эсэх лавлагаа, үл хөдлөхийн лавлагаа",
+    apply_documents:
+      "emongolia - Зээлийн мэдээллийн сангийн лавлагаа, Оршин суугаа лавлагаа, гэрлэлтийн лавлагаа, эрүүгийн хариуцлага хүлээж байсан эсэх лавлагаа, үл хөдлөхийн лавлагаа",
     apply_step6: "Алхам 6: Холбоо барих",
     apply_step7: "Алхам 7: Хүсэлт илгээх",
     apply_success: "Хүсэлт илгээлээ. Хариу өгөх тайлбар мэдээлэл байна",
@@ -163,9 +171,9 @@ const translations: Record<Locale, Record<string, string>> = {
 
     // Reports
     reports_title: "Ил тод байдлын тайлан",
-    reports_disclosure: "Тайлагал, мэдээллийн ил тод байдал",
+    reports_disclosure: "Тайлагнал, мэдээллийн ил тод байдал",
     reports_financial: "Санхүүгийн тайлан",
-    reports_governance: "Компаний засаглал",
+    reports_governance: "Компанийн засаглал",
 
     // FAQ
     faq_title: "Түгээмэл асуулт хариулт",
@@ -194,7 +202,7 @@ const translations: Record<Locale, Record<string, string>> = {
     footer_faq: "Түгээмэл асуулт хариулт",
     footer_terms: "Үйлчилгээний нөхцөл",
     footer_contact: "Холбоо барих",
-    
+
     // Common
     submit_button: "Илгээх",
     cancel_button: "Цуцлах",
@@ -291,11 +299,13 @@ const translations: Record<Locale, Record<string, string>> = {
     apply_step2: "Step 2: Personal Information",
     apply_coborrower: "Co-borrower Information",
     apply_step3: "Step 3: Employment Information",
-    apply_income_info: "Income Information (Tax certificate or bank statement - 6 months)",
+    apply_income_info:
+      "Income Information (Tax certificate or bank statement - 6 months)",
     apply_step4: "Step 4: Vehicle Information",
     apply_vehicle_details: "Vehicle model, purchase price, down payment amount",
     apply_step5: "Step 5: Additional Documents",
-    apply_documents: "Credit bureau report, residence certificate, marriage certificate, criminal record check, real estate certificate",
+    apply_documents:
+      "Credit bureau report, residence certificate, marriage certificate, criminal record check, real estate certificate",
     apply_step6: "Step 6: Contact Information",
     apply_step7: "Step 7: Submit Application",
     apply_success: "Application submitted. Response information will follow",
@@ -469,14 +479,18 @@ const translations: Record<Locale, Record<string, string>> = {
     apply_step2: "Шаг 2: Личная информация",
     apply_coborrower: "Информация о созаемщике",
     apply_step3: "Шаг 3: Информация о занятости",
-    apply_income_info: "Информация о доходах (Справка о налогах или банковская выписка - 6 месяцев)",
+    apply_income_info:
+      "Информация о доходах (Справка о налогах или банковская выписка - 6 месяцев)",
     apply_step4: "Шаг 4: Информация о транспортном средстве",
-    apply_vehicle_details: "Модель автомобиля, цена покупки, сумма первоначального взноса",
+    apply_vehicle_details:
+      "Модель автомобиля, цена покупки, сумма первоначального взноса",
     apply_step5: "Шаг 5: Дополнительные документы",
-    apply_documents: "Кредитный отчет, справка о проживании, свидетельство о браке, справка о судимости, справка о недвижимости",
+    apply_documents:
+      "Кредитный отчет, справка о проживании, свидетельство о браке, справка о судимости, справка о недвижимости",
     apply_step6: "Шаг 6: Контактная информация",
     apply_step7: "Шаг 7: Отправить заявку",
-    apply_success: "Заявка отправлена. Информация об ответе будет предоставлена",
+    apply_success:
+      "Заявка отправлена. Информация об ответе будет предоставлена",
 
     // Loan Application Form
     form_last_name: "Фамилия",
@@ -577,5 +591,5 @@ const translations: Record<Locale, Record<string, string>> = {
     news_not_found: "Новость не найдена.",
     go_home: "Вернуться на главную",
     benefit_secure_title: "безопасная, надежная услуга",
-  }
+  },
 };

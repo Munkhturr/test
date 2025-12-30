@@ -192,8 +192,8 @@ export function About() {
                   className="w-full"
                   disabled={loading}
                   onClick={() => {
-                    if (licenseDoc?.file?.url) {
-                      window.open(getFileUrl(licenseDoc.file.url), '_blank');
+                    if (licenseDoc?.slug) {
+                      window.open(getFileUrl(licenseDoc.slug, licenseDoc.file?.ext), '_blank');
                     } else {
                       // Fallback - navigate to reports page where documents are listed
                       window.location.href = '/reports';

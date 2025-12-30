@@ -1,5 +1,5 @@
 import { Zap, Shield, Smartphone, TrendingUp, Calculator, ArrowRight } from 'lucide-react';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Button } from '../ui/button';
 import { Input } from '../ui/input';
 import { Label } from '../ui/label';
@@ -11,7 +11,7 @@ import { PremiumHeroSection } from '../PremiumHeroSection';
 import { LoanDetail } from '../LoanDetailModal';
 import { motion } from 'motion/react';
 import { useLanguage } from '../../contexts/LanguageContext';
-import { newsData } from '../../data/news';
+import { getNewsArticles, getMediaUrl, type NewsArticle } from '../../services/news';
 import { SEO } from '../SEO';
 import enkhFinanceSymbol from "../../assets/a8113a6a7713ca0607f95b1879f21df9fcab979c.png";
 
@@ -26,6 +26,21 @@ export function Home({ onNavigate }: HomeProps) {
   const [loanAmount, setLoanAmount] = useState('10000000');
   const [loanTerm, setLoanTerm] = useState('12');
   const [monthlyPayment, setMonthlyPayment] = useState<string>('');
+  const [newsArticles, setNewsArticles] = useState<NewsArticle[]>([]);
+
+  useEffect(() => {
+    async function fetchNews() {
+      try {
+        const response = await getNewsArticles({ pageSize: 3 });
+        if (response.data) {
+          setNewsArticles(response.data);
+        }
+      } catch (error) {
+        console.error('Failed to fetch news:', error);
+      }
+    }
+    fetchNews();
+  }, []);
 
   // Loan data for the home page using translations
   const homeLoans: LoanDetail[] = [
@@ -33,8 +48,8 @@ export function Home({ onNavigate }: HomeProps) {
       id: '1',
       title: t('services_car_loan'),
       description: 'Гаальтай болон дугаартай автомашин авах зээл',
-      interestRate: '2.9% - 4.0%',
-      term: '12-36 сар',
+      interestRate: '2.5% - 3.0%',
+      term: '12-48 сар',
       maxAmount: 'Автомашины үнийн 60%',
       badges: ['Шуурхай', 'Уян хатан'],
       category: 'loan',
@@ -43,25 +58,25 @@ export function Home({ onNavigate }: HomeProps) {
         'Төлбөрийн чадвар: Цалингийн эсвэл бизнесийн орлоготой байх',
       ],
       conditions: [
-        'Зээлийн хүү: 2.9% - 4.0%',
-        'Зээлийн хугацаа: 12-36 сар',
+        'Зээлийн хүү: 2.5% - 3.0%',
+        'Зээлийн хугацаа: 12-48 сар',
       ],
     },
     {
       id: '2',
       title: t('services_express_loan'),
       description: 'Санхүүгийн гэнэтийн хэрэгцээнд зориулсан зээл',
-      interestRate: '2.5% - 4.0%',
-      term: '6 сар',
-      maxAmount: 'Автомашины үнийн 60%',
+      interestRate: '2.5% - 3.0%',
+      term: '6-24 сар',
+      maxAmount: '< 50 сая төгрөг',
       badges: ['Шуурхай', 'Барьцаатай'],
       category: 'loan',
       requirements: [
         'Зээлийн түүх: Зээлийн муу түүхгүй байх',
       ],
       conditions: [
-        'Зээлийн хүү: 2.5% - 4.0%',
-        'Зээлийн хугацаа: 6 сар',
+        'Зээлийн хүү: 2.5% - 3.0%',
+        'Зээлийн хугацаа: 6-24 сар',
       ],
     },
     {
@@ -301,14 +316,14 @@ export function Home({ onNavigate }: HomeProps) {
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {newsData.map((news) => (
+            {newsArticles.map((news) => (
               <NewsCard
                 key={news.id}
-                title={news.title[locale]}
-                date={news.date}
-                excerpt={news.excerpt[locale]}
-                image={news.image}
-                onReadMore={() => onNavigate('news-detail', news.id)}
+                title={news.title}
+                date={news.publishedDate}
+                excerpt={news.excerpt}
+                image={news.featuredImage?.url ? getMediaUrl(news.featuredImage.url) : undefined}
+                onReadMore={() => onNavigate('news-detail', news.documentId)}
               />
             ))}
           </div>
