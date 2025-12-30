@@ -262,26 +262,20 @@ export function Header({ currentPage, onNavigate }: HeaderProps) {
                     </div>
                   </DropdownMenuItem>
 
-                  {/* Ил тод байдлын тайлан - Reports Section */}
-                  <div className="p-4">
-                    <div className="flex items-start gap-4 mb-3">
+                  <DropdownMenuItem
+                    onClick={() => onNavigate('reports')}
+                    className="cursor-pointer p-4 rounded-lg hover:bg-accent transition-colors"
+                  >
+                    <div className="flex items-start gap-4">
                       <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-primary/60 to-secondary/60 flex items-center justify-center flex-shrink-0">
                         <FileCheck className="h-6 w-6 text-white" />
                       </div>
                       <div className="flex flex-col gap-1">
-                        <span className="font-medium">Ил тод байдлын тайлан</span>
-                        <span className="text-xs text-muted-foreground leading-relaxed">Тайлагнал, мэдээллийн ил тод байдал</span>
+                        <span className="font-medium">{t('nav_reports')}</span>
+                        <span className="text-xs text-muted-foreground leading-relaxed">{t('nav_reports_desc')}</span>
                       </div>
                     </div>
-                    <div className="ml-16 space-y-1">
-                      <DropdownMenuItem
-                        onClick={() => onNavigate('reports')}
-                        className="cursor-pointer px-3 py-2 rounded-lg hover:bg-accent transition-colors"
-                      >
-                        <span className="text-sm">Санхүүгийн тайлан</span>
-                      </DropdownMenuItem>
-                    </div>
-                  </div>
+                  </DropdownMenuItem>
 
                   <DropdownMenuItem 
                     onClick={() => onNavigate('contact')} 
