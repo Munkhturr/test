@@ -55,6 +55,7 @@ export async function getNewsArticles(
   params: GetNewsArticlesParams = {}
 ): Promise<StrapiResponse<NewsArticle[]>> {
   const {
+    locale = 'mn',
     page = 1,
     pageSize = 10,
     status = 'published',
@@ -63,6 +64,7 @@ export async function getNewsArticles(
   } = params;
 
   const query = buildQueryString({
+    locale,
     'pagination[page]': page,
     'pagination[pageSize]': pageSize,
     'filters[stats][$eq]': status,
@@ -78,9 +80,11 @@ export async function getNewsArticles(
  * Get single news article by slug
  */
 export async function getNewsArticleBySlug(
-  slug: string
+  slug: string,
+  locale: string = 'mn'
 ): Promise<NewsArticle | null> {
   const query = buildQueryString({
+    locale,
     'filters[slug][$eq]': slug,
     'populate': '*',
   });
@@ -96,9 +100,11 @@ export async function getNewsArticleBySlug(
  * Get single news article by ID
  */
 export async function getNewsArticleById(
-  id: string
+  id: string,
+  locale: string = 'mn'
 ): Promise<NewsArticle | null> {
   const query = buildQueryString({
+    locale,
     'populate': '*',
   });
 

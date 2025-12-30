@@ -31,7 +31,7 @@ export function Home({ onNavigate }: HomeProps) {
   useEffect(() => {
     async function fetchNews() {
       try {
-        const response = await getNewsArticles({ pageSize: 3 });
+        const response = await getNewsArticles({ locale, pageSize: 3 });
         if (response.data) {
           setNewsArticles(response.data);
         }
@@ -40,7 +40,7 @@ export function Home({ onNavigate }: HomeProps) {
       }
     }
     fetchNews();
-  }, []);
+  }, [locale]);
 
   // Loan data for the home page using translations
   const homeLoans: LoanDetail[] = [
