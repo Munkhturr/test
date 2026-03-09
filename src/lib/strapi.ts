@@ -71,5 +71,14 @@ function buildQueryString(params: Record<string, any>): string {
   return queryString ? `?${queryString}` : '';
 }
 
-export { API_URL, API_BASE, fetchAPI, buildQueryString };
+/**
+ * Parse Strapi decimal fields (returned as strings) to numbers
+ */
+function parseDecimal(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return Number(value);
+  return 0;
+}
+
+export { API_URL, API_BASE, fetchAPI, buildQueryString, parseDecimal };
 export type { StrapiResponse, StrapiError };

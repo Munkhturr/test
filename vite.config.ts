@@ -1,9 +1,10 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react-swc';
+import tailwindcss from '@tailwindcss/vite';
 import path from 'path';
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), tailwindcss()],
   resolve: {
     extensions: ['.js', '.jsx', '.ts', '.tsx', '.json'],
     alias: {
@@ -13,7 +14,6 @@ export default defineConfig({
       'react-resizable-panels@2.1.7': 'react-resizable-panels',
       'react-hook-form@7.55.0': 'react-hook-form',
       'react-day-picker@8.10.1': 'react-day-picker',
-      'next-themes@0.4.6': 'next-themes',
       'lucide-react@0.487.0': 'lucide-react',
       'input-otp@1.4.2': 'input-otp',
       'figma:asset/b9c4eca12e0d706656d38a9817c6959154b1a3d5.png': path.resolve(__dirname, './src/assets/b9c4eca12e0d706656d38a9817c6959154b1a3d5.png'),

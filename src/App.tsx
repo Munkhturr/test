@@ -1,27 +1,26 @@
 import { useEffect, useState } from 'react';
 import { BrowserRouter, Routes, Route, useNavigate, useLocation, useParams } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
-import { Header } from './components/Header';
-import { Footer } from './components/Footer';
-import { Home } from './components/pages/Home';
-import { About } from './components/pages/About';
-import { LoanProducts } from './components/pages/LoanProducts';
-import { LoanCalculator } from './components/pages/LoanCalculator';
-import { LoanApplication } from './components/pages/LoanApplicationDynamic';
-import { Contact } from './components/pages/Contact';
-import { FAQ } from './components/pages/FAQ';
-import { Reports } from './components/pages/Reports';
-import { CarLoanPage } from './components/pages/products/CarLoanPage';
-import { ExpressLoanPage } from './components/pages/products/ExpressLoanPage';
-import { ConsumerLoanPage } from './components/pages/products/ConsumerLoanPage';
-import { BusinessLoanPage } from './components/pages/products/BusinessLoanPage';
-import { TrustServicesPage } from './components/pages/products/TrustServicesPage';
-import { NewsList } from './components/pages/NewsList';
-import { NewsDetailPage } from './components/pages/NewsDetail';
-import CompanyStructure from './components/pages/CompanyStructure';
-import { getNewsArticleById, getMediaUrl, type NewsArticle } from './services/news';
-import { newsData } from './data/news';
-import { LanguageProvider, useLanguage } from './contexts/LanguageContext';
+import { Header } from '@/shared/components/Header';
+import { Footer } from '@/shared/components/Footer';
+import { Home } from '@/features/home/components/Home';
+import { About } from '@/features/about/components/About';
+import { LoanProducts } from '@/features/loans/components/LoanProducts';
+import { LoanCalculator } from '@/features/loans/components/LoanCalculator';
+import { LoanApplication } from '@/features/loans/components/LoanApplicationDynamic';
+import { Contact } from '@/features/contact/components/Contact';
+import { FAQ } from '@/features/about/components/FAQ';
+import { Reports } from '@/features/reports/components/Reports';
+import { CarLoanPage } from '@/features/loans/components/products/CarLoanPage';
+import { ExpressLoanPage } from '@/features/loans/components/products/ExpressLoanPage';
+import { ConsumerLoanPage } from '@/features/loans/components/products/ConsumerLoanPage';
+import { BusinessLoanPage } from '@/features/loans/components/products/BusinessLoanPage';
+import { TrustServicesPage } from '@/features/loans/components/products/TrustServicesPage';
+import { NewsList } from '@/features/news/components/NewsList';
+import { NewsDetailPage } from '@/features/news/components/NewsDetail';
+import CompanyStructure from '@/features/about/components/CompanyStructure';
+import { getNewsArticleById, getMediaUrl } from '@/features/news/services/news';
+import { LanguageProvider, useLanguage } from '@/shared/contexts/LanguageContext';
 
 export type Page = 'home' | 'about' | 'products' | 'calculator' | 'application' | 'contact' | 'faq' | 'reports' | 'car-loan' | 'express-loan' | 'consumer-loan' | 'business-loan' | 'trust-services' | 'news' | 'news-detail' | 'company-structure' | 'board' | 'governance' | 'regulatory';
 
@@ -80,22 +79,6 @@ function NewsDetailWrapper({ onNavigate }: { onNavigate: (page: Page, newsId?: s
 
       setLoadingNews(true);
 
-      // First try to find in local data (for IDs like '1', '2', '3')
-      const localNews = newsData.find(news => news.id === id);
-      if (localNews) {
-        setNewsDetail({
-          id: localNews.id,
-          title: localNews.title[locale],
-          date: localNews.date,
-          excerpt: localNews.excerpt[locale],
-          content: localNews.content[locale],
-          image: localNews.image
-        });
-        setLoadingNews(false);
-        return;
-      }
-
-      // If not found locally, try Strapi API
       try {
         const article = await getNewsArticleById(id, locale);
         if (article) {
