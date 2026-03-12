@@ -3,7 +3,7 @@
  * Base URL and fetch utilities for Enkh Finance backend
  */
 
-const API_URL = import.meta.env.VITE_STRAPI_URL || 'http://localhost:1338';
+const API_URL = import.meta.env.VITE_STRAPI_URL || 'https://enkh-finance-backend-production.up.railway.app';
 const API_BASE = `${API_URL}/api`;
 
 interface StrapiResponse<T> {
@@ -71,5 +71,14 @@ function buildQueryString(params: Record<string, any>): string {
   return queryString ? `?${queryString}` : '';
 }
 
-export { API_URL, API_BASE, fetchAPI, buildQueryString };
+/**
+ * Parse Strapi decimal fields (returned as strings) to numbers
+ */
+function parseDecimal(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return Number(value);
+  return 0;
+}
+
+export { API_URL, API_BASE, fetchAPI, buildQueryString, parseDecimal };
 export type { StrapiResponse, StrapiError };

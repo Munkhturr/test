@@ -1,18 +1,20 @@
-/* 
-   Enkh Finance Typography System 
-   Scale: Major Third (1.250) 
+/*
+   Enkh Finance Typography System
+   Professional, Elegant, Trustworthy - Full Cyrillic/Mongolian Support
+   Using Literata for ALL text (headings and body) with weight hierarchy
+   Scale: Major Third (1.250)
 */
 
 :root {
-  --font-heading: 'Inter', 'Montserrat', sans-serif;
-  --font-body: 'Inter', 'Roboto', sans-serif;
-  
+  --font-heading: 'Literata', 'Georgia', serif;
+  --font-body: 'Literata', 'Georgia', serif;
+
   /* Heading Scale */
   --h1-size: 3.5rem;   /* 56px */
   --h2-size: 2.5rem;   /* 40px */
   --h3-size: 1.75rem;  /* 28px */
   --h4-size: 1.5rem;   /* 24px */
-  
+
   /* Mobile Scale */
   --h1-mobile: 2.5rem; /* 40px */
   --h2-mobile: 2rem;   /* 32px */
