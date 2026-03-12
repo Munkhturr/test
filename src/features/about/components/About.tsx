@@ -249,6 +249,40 @@ export function About() {
                 {aboutData.legal.disclaimer[locale]}
               </p>
             </div>
+
+            {/* Reports & Documents Section */}
+            <div className="mt-12">
+              <div className="text-center mb-8">
+                <h3 className="text-foreground text-xl mb-2">{aboutData.reports.title[locale]}</h3>
+                <p className="text-muted-foreground text-sm">
+                  {aboutData.reports.subtitle[locale]}
+                </p>
+              </div>
+
+              <div className="grid md:grid-cols-2 gap-4">
+                {aboutData.reports.items.map((report, index) => (
+                  <a
+                    key={index}
+                    href={report.file}
+                    download
+                    className="flex items-center justify-between p-4 bg-white rounded-lg border border-gray-200 hover:border-primary hover:shadow-md transition-all group"
+                  >
+                    <div className="flex items-center gap-3">
+                      <div className="bg-red-50 p-3 rounded-lg group-hover:bg-red-100 transition-colors">
+                        <FileText className="h-5 w-5 text-red-600" />
+                      </div>
+                      <div>
+                        <p className="font-medium text-foreground group-hover:text-primary transition-colors">
+                          {report.name[locale]}
+                        </p>
+                        <p className="text-xs text-muted-foreground">PDF</p>
+                      </div>
+                    </div>
+                    <Download className="h-5 w-5 text-muted-foreground group-hover:text-primary transition-colors" />
+                  </a>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </section>
