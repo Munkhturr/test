@@ -56,7 +56,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const adminHtml = `
     <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 600px; margin: 0 auto;">
       <div style="background: #346702; padding: 24px 32px; border-radius: 8px 8px 0 0;">
-        <h1 style="color: #ffffff; margin: 0; font-size: 20px;">Шинэ зээлийн өргөдөл</h1>
+        <h1 style="color: #ffffff; margin: 0; font-size: 20px;">Шинэ зээлийн хүсэлт</h1>
         <p style="color: #d4e8c2; margin: 4px 0 0; font-size: 14px;">Энх Файнанс ББСБ</p>
       </div>
       <div style="background: #ffffff; padding: 32px; border: 1px solid #e5e7eb; border-top: none; border-radius: 0 0 8px 8px;">
@@ -129,7 +129,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     resend.emails.send({
       from: `Энх Файнанс <${RESEND_FROM_EMAIL}>`,
       to: ADMIN_EMAIL,
-      subject: `Шинэ зээлийн өргөдөл - ${escapeHtml(data.productName)} - ${escapeHtml(data.lastName)} ${escapeHtml(data.firstName)}`,
+      subject: `Шинэ зээлийн хүсэлт - ${escapeHtml(data.productName)} - ${escapeHtml(data.lastName)} ${escapeHtml(data.firstName)}`,
       html: adminHtml,
     })
   );
@@ -139,14 +139,14 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     const applicantHtml = `
       <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 600px; margin: 0 auto;">
         <div style="background: #346702; padding: 24px 32px; border-radius: 8px 8px 0 0;">
-          <h1 style="color: #ffffff; margin: 0; font-size: 20px;">Таны өргөдөл хүлээн авлаа</h1>
+          <h1 style="color: #ffffff; margin: 0; font-size: 20px;">Таны хүсэлт хүлээн авлаа</h1>
           <p style="color: #d4e8c2; margin: 4px 0 0; font-size: 14px;">Энх Файнанс ББСБ</p>
         </div>
         <div style="background: #ffffff; padding: 32px; border: 1px solid #e5e7eb; border-top: none; border-radius: 0 0 8px 8px;">
           <p style="font-size: 16px; color: #1f2937;">Сайн байна уу, <strong>${escapeHtml(data.firstName)}</strong>!</p>
           <p style="color: #4b5563; line-height: 1.6;">
-            Таны <strong>${escapeHtml(data.productName)}</strong> бүтээгдэхүүний өргөдлийг амжилттай хүлээн авлаа.
-            Бид таны өргөдлийг хянаж, ажлын 1-2 өдрийн дотор тантай холбогдох болно.
+            Таны <strong>${escapeHtml(data.productName)}</strong> бүтээгдэхүүний хүсэлтийг амжилттай хүлээн авлаа.
+            Бид таны хүсэлтийг хянаж, ажлын 1-2 өдрийн дотор тантай холбогдох болно.
           </p>
           <div style="background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; padding: 16px; margin: 24px 0;">
             <table style="width: 100%; border-collapse: collapse;">
@@ -173,7 +173,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       resend.emails.send({
         from: `Энх Файнанс <${RESEND_FROM_EMAIL}>`,
         to: data.email,
-        subject: 'Таны зээлийн өргөдөл хүлээн авлаа - Энх Файнанс',
+        subject: 'Таны зээлийн хүсэлт хүлээн авлаа - Энх Файнанс',
         html: applicantHtml,
       })
     );

@@ -58,6 +58,64 @@ export function LoanApplication({ onNavigate }: LoanApplicationProps) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [validationErrors, setValidationErrors] = useState<Record<string, string>>({});
+  const [birthdayAutoFilled, setBirthdayAutoFilled] = useState(false);
+  const [birthdayWarning, setBirthdayWarning] = useState<string | null>(null);
+  const [autoFilledBirthday, setAutoFilledBirthday] = useState<string | null>(null);
+
+  // Parse Mongolian РД to extract birthday
+  function parseBirthdayFromRegister(register: string): string | null {
+    const trimmed = register.trim();
+    const match = trimmed.match(/^[А-ЯӨҮа-яөү]{2}(\d{2})(\d{2})(\d{2})\d{2}$/);
+    if (!match) return null;
+
+    const yearDigits = parseInt(match[1], 10);
+    const monthDigits = parseInt(match[2], 10);
+    const dayDigits = parseInt(match[3], 10);
+
+    let year: number;
+    let month: number;
+
+    if (monthDigits > 20) {
+      // Born 2000+
+      month = monthDigits - 20;
+      year = 2000 + yearDigits;
+    } else {
+      // Born before 2000
+      month = monthDigits;
+      year = 1900 + yearDigits;
+    }
+
+    if (month < 1 || month > 12 || dayDigits < 1 || dayDigits > 31) return null;
+
+    const dateStr = `${year}-${String(month).padStart(2, '0')}-${String(dayDigits).padStart(2, '0')}`;
+    return dateStr;
+  }
+
+  // Check if person is at least 18 years old
+  function isAtLeast18(dateOfBirth: string): boolean {
+    const birth = new Date(dateOfBirth);
+    const today = new Date();
+    let age = today.getFullYear() - birth.getFullYear();
+    const monthDiff = today.getMonth() - birth.getMonth();
+    if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birth.getDate())) {
+      age--;
+    }
+    return age >= 18;
+  }
+
+  // Auto-fill birthday from РД
+  useEffect(() => {
+    const parsed = parseBirthdayFromRegister(formData.register);
+    if (parsed) {
+      setAutoFilledBirthday(parsed);
+      setFormData(prev => ({ ...prev, dateOfBirth: parsed }));
+      setBirthdayAutoFilled(true);
+      setBirthdayWarning(null);
+    } else {
+      setAutoFilledBirthday(null);
+      setBirthdayAutoFilled(false);
+    }
+  }, [formData.register]);
 
   const updateFormData = (field: string, value: any) => {
     setFormData({ ...formData, [field]: value });
@@ -102,8 +160,25 @@ export function LoanApplication({ onNavigate }: LoanApplicationProps) {
     if (stepKey === 'personal') {
       if (!formData.lastName) errors.lastName = t('form_required') || 'Required';
       if (!formData.firstName) errors.firstName = t('form_required') || 'Required';
-      if (formData.register && !/^[А-ЯӨҮа-яөү]{2}\d{8}$/.test(formData.register)) {
-        errors.register = language === 'mn' ? 'РД: АА12345678 форматтай байна' : 'Format: АА12345678';
+      if (formData.register) {
+        const trimmedReg = formData.register.trim();
+        if (!/^[А-ЯӨҮа-яөү]{2}\d{8}$/.test(trimmedReg)) {
+          errors.register = language === 'mn' ? 'РД: АА12345678 форматтай байна' : 'Format: АА12345678';
+        } else if (!parseBirthdayFromRegister(trimmedReg)) {
+          errors.register = language === 'mn' ? 'Регистрийн дугаар буруу байна' : 'Invalid register number';
+        }
+      }
+      if (formData.dateOfBirth && !isAtLeast18(formData.dateOfBirth)) {
+        errors.dateOfBirth = language === 'mn' ? '18 наснаас дээш байх шаардлагатай' : 'Must be at least 18 years old';
+      }
+    }
+
+    if (stepKey === 'vehicle') {
+      if (formData.carYear) {
+        const year = Number(formData.carYear);
+        if (formData.carYear.length !== 4 || year < 1886 || year > new Date().getFullYear()) {
+          errors.carYear = language === 'mn' ? `1886 - ${new Date().getFullYear()} оны хооронд байх ёстой` : `Must be between 1886 - ${new Date().getFullYear()}`;
+        }
       }
     }
 
@@ -458,12 +533,36 @@ export function LoanApplication({ onNavigate }: LoanApplicationProps) {
                     </div>
                     <div className="grid gap-2">
                       <Label>{t('form_reg_number')}</Label>
-                      <Input className="h-12" placeholder="AB12345678" value={formData.register} onChange={(e) => updateFormData('register', e.target.value)} />
+                      <Input className="h-12" placeholder="АБ12345678" value={formData.register} onChange={(e) => updateFormData('register', e.target.value)} />
                     </div>
                     <div className="grid md:grid-cols-2 gap-4">
                       <div className="grid gap-2">
                         <Label>{t('form_date_of_birth')}</Label>
-                        <Input type="date" className="h-12" value={formData.dateOfBirth} onChange={(e) => updateFormData('dateOfBirth', e.target.value)} />
+                        <Input type="date" className="h-12" value={formData.dateOfBirth} onChange={(e) => {
+                          const newValue = e.target.value;
+                          updateFormData('dateOfBirth', newValue);
+                          if (birthdayAutoFilled && autoFilledBirthday && newValue !== autoFilledBirthday) {
+                            // Allow feb 29 -> feb 28 change without warning
+                            const autoMonth = autoFilledBirthday.slice(5, 7);
+                            const autoDay = autoFilledBirthday.slice(8, 10);
+                            const newMonth = newValue.slice(5, 7);
+                            const newDay = newValue.slice(8, 10);
+                            const isFeb29To28 = autoMonth === '02' && autoDay === '29' && newMonth === '02' && newDay === '28';
+                            if (!isFeb29To28) {
+                              setBirthdayWarning('Төрсөн огноог дахин нягтлана уу.');
+                            } else {
+                              setBirthdayWarning(null);
+                            }
+                          } else {
+                            setBirthdayWarning(null);
+                          }
+                        }} />
+                        {birthdayWarning && (
+                          <p className="text-xs text-amber-500 font-medium">{birthdayWarning}</p>
+                        )}
+                        {validationErrors.dateOfBirth && (
+                          <p className="text-xs text-destructive">{validationErrors.dateOfBirth}</p>
+                        )}
                       </div>
                       <div className="grid gap-2">
                         <Label>{t('form_gender')}</Label>
@@ -533,7 +632,7 @@ export function LoanApplication({ onNavigate }: LoanApplicationProps) {
                     </div>
                     <div className="grid gap-2">
                       <Label>{t('calc_monthly_payment')} ({t('form_income_label')})</Label>
-                      <Input type="number" className="h-12" value={formData.salary} onChange={(e) => updateFormData('salary', e.target.value)} />
+                      <Input type="text" inputMode="numeric" className="h-12" value={formData.salary ? Number(formData.salary).toLocaleString('en-US') : ''} onChange={(e) => { const value = e.target.value.replace(/[^0-9]/g, ''); updateFormData('salary', value); }} />
                     </div>
                   </div>
                 )}
@@ -549,17 +648,20 @@ export function LoanApplication({ onNavigate }: LoanApplicationProps) {
                     <div className="grid md:grid-cols-2 gap-4">
                       <div className="grid gap-2">
                         <Label>{t('form_car_year')}</Label>
-                        <Input type="number" className="h-12" placeholder="2020" value={formData.carYear} onChange={(e) => updateFormData('carYear', e.target.value)} />
+                        <Input type="text" inputMode="numeric" className="h-12" placeholder="2020" maxLength={4} value={formData.carYear} onChange={(e) => {
+                          const value = e.target.value.replace(/[^0-9]/g, '');
+                          if (value.length <= 4) updateFormData('carYear', value);
+                        }} />
                       </div>
                       <div className="grid gap-2">
                         <Label>{t('form_purchase_price')}</Label>
-                        <Input type="number" className="h-12" value={formData.carPrice} onChange={(e) => updateFormData('carPrice', e.target.value)} />
+                        <Input type="text" inputMode="numeric" className="h-12" value={formData.carPrice ? Number(formData.carPrice).toLocaleString('en-US') : ''} onChange={(e) => { const value = e.target.value.replace(/[^0-9]/g, ''); updateFormData('carPrice', value); }} />
                       </div>
                     </div>
                     {selectedProduct.terms.downPayment && (
                       <div className="grid gap-2">
                         <Label>{t('form_down_payment')} ({selectedProduct.terms.downPayment}% {language === 'mn' ? 'шаардлагатай' : 'required'})</Label>
-                        <Input type="number" className="h-12" value={formData.carDownPayment} onChange={(e) => updateFormData('carDownPayment', e.target.value)} />
+                        <Input type="text" inputMode="numeric" className="h-12" value={formData.carDownPayment ? Number(formData.carDownPayment).toLocaleString('en-US') : ''} onChange={(e) => { const value = e.target.value.replace(/[^0-9]/g, ''); updateFormData('carDownPayment', value); }} />
                       </div>
                     )}
                   </div>
