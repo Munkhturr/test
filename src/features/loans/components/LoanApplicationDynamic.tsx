@@ -14,7 +14,7 @@ import {
 } from '@/shared/components/ui/select';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/shared/components/ui/card';
 import { loanProducts, LoanProduct, LocalizedString } from '@/features/loans/data/loanProducts';
-import { submitLoanApplication, type LoanApplicationData } from '@/features/loans/services/loanApplications';
+import { submitLoanApplication, sendLoanApplicationEmail, type LoanApplicationData } from '@/features/loans/services/loanApplications';
 
 type Page = 'home' | 'about' | 'products' | 'calculator' | 'application' | 'contact' | 'faq' | 'reports';
 
@@ -154,6 +154,7 @@ export function LoanApplication({ onNavigate }: LoanApplicationProps) {
       };
 
       await submitLoanApplication(applicationData);
+      sendLoanApplicationEmail(applicationData);
       setSubmitted(true);
       window.scrollTo({ top: 0, behavior: 'instant' });
     } catch (error) {

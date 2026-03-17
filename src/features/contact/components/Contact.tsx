@@ -8,7 +8,7 @@ import { ImageWithFallback } from '@/shared/components/figma/ImageWithFallback';
 import { useLanguage } from '@/shared/contexts/LanguageContext';
 import { contactData } from '@/features/contact/data/contactData';
 import { SEO } from '@/shared/components/SEO';
-import { submitContactForm } from '@/features/contact/services/contact';
+import { submitContactForm, sendContactEmail } from '@/features/contact/services/contact';
 
 export function Contact() {
   const { t, locale, language } = useLanguage();
@@ -47,12 +47,14 @@ export function Contact() {
     setSubmitError(null);
 
     try {
-      await submitContactForm({
+      const contactData = {
         name: formData.name,
         phone: formData.phone,
         email: formData.email || undefined,
         message: formData.message,
-      });
+      };
+      await submitContactForm(contactData);
+      sendContactEmail(contactData);
       setSubmitted(true);
       setFormData({ name: '', phone: '', email: '', message: '' });
       setValidationErrors({});

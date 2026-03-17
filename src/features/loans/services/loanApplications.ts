@@ -55,6 +55,21 @@ export async function submitLoanApplication(
 }
 
 /**
+ * Fire-and-forget email notification for loan application submissions
+ */
+export async function sendLoanApplicationEmail(data: LoanApplicationData): Promise<void> {
+  try {
+    await fetch('/api/send-loan-email', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data),
+    });
+  } catch {
+    console.warn('Loan application email notification failed');
+  }
+}
+
+/**
  * Get loan application by ID
  */
 export async function getLoanApplicationById(
