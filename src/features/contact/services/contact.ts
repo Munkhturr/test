@@ -30,3 +30,18 @@ export async function submitContactForm(
     body: JSON.stringify({ data }),
   });
 }
+
+/**
+ * Fire-and-forget email notification for contact form submissions
+ */
+export async function sendContactEmail(data: ContactFormData): Promise<void> {
+  try {
+    await fetch('/api/send-contact-email', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data),
+    });
+  } catch {
+    console.warn('Contact email notification failed');
+  }
+}
